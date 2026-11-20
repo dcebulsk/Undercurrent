@@ -715,15 +715,17 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
         <div id="mf-week" style="margin-top:14px"></div>
       </div>
       <div class="card">
+        <div class="card-title">// milestones</div>
+        <div id="mf-fit" style="display:flex;flex-direction:column;gap:6px"></div>
+      </div>
+      <div class="card">
         <div class="card-title">// booth prep</div>
         <div id="mf-prep" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
       <div class="card">
-        <div class="card-title">// home session · band only</div>
-        <div style="font-size:0.75rem;color:var(--text2);line-height:1.8">
-          Band rows ×12–15 · Prone Y and T raises ×8 each · Incline push-ups ×8–12 · Glute bridges ×15 · Dead bugs ×8/side<br>
-          <span style="color:var(--text3)">Posture routine: chin tucks ×10 · wall angels ×10 · thoracic extension 1 min · doorway pec stretch 30s/side · band pull-aparts ×15. Swap in your PT's exercises if they gave you different ones.</span>
-        </div>
+        <div class="card-title">// gym sessions</div>
+        <div id="mf-lifts" style="display:flex;flex-direction:column;gap:12px"></div>
+        <div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-top:12px;line-height:1.6">Last 2 reps hard but clean. When every set feels easy, add a little weight.</div>
       </div>
     </div>
 
@@ -3798,7 +3800,7 @@ function _doCloudSave() {
     energyFactors, energyCheckins, checkinState,
     postureLog, customExercises, customRoutines, _nextCustomExId, _nextCustomRoutineId,
     habitCompletions, vacation,
-    magfestLog, magfestPrep,
+    magfestLog, magfestPrep, magfestWeights,
     nextGoalId, nextHabitId, nextTaskId,
     pinnedTaskIds: [...pinnedTaskIds],
     pinLimit,
@@ -3876,6 +3878,8 @@ function _loadFromCloud(uid, opts = {}) {
         postureLog = Array.isArray(d.postureLog) ? d.postureLog : [];
         magfestLog  = (d.magfestLog  && typeof d.magfestLog  === 'object') ? d.magfestLog  : {};
         magfestPrep = (d.magfestPrep && typeof d.magfestPrep === 'object') ? d.magfestPrep : {};
+        magfestWeights = (d.magfestWeights && typeof d.magfestWeights === 'object') ? d.magfestWeights : {};
+        _mfMigrate();
         customExercises = (d.customExercises && typeof d.customExercises==='object') ? d.customExercises : {};
         customRoutines = Array.isArray(d.customRoutines) ? d.customRoutines : [];
         if (d._nextCustomExId) _nextCustomExId = d._nextCustomExId;
@@ -4356,6 +4360,8 @@ const PX_EXERCISES = {
     cue:'On your side, body in one straight line. Lift the top leg. Trunk stabiliser work — keeps the spine neutral under load. 8 each side per set.', focus:'Strength', kit:'None' },
 
   // ---- Mobility ----
+  chin_tuck: { name:'Chin Tucks', sets:2, reps:10, type:'reps', rest:20, tempo:'3s hold',
+    cue:'Sit or stand tall. Glide the head straight back, making a double chin, without tilting up or down. Hold 3s. Pulls the head back over the shoulders.', focus:'Alignment', kit:'None' },
   foam_ext:  { name:'Foam Roller Thoracic Extension', sets:2, reps:10, type:'reps', rest:30, tempo:'hold 2–3s at end range',
     cue:'Roller across the mid-back, knees bent, hands supporting the head. Arch back over it, hold, return. Move the roller up and down to hunt for the stiff segments. Melt into it — do not force.', focus:'Mobility', kit:'Foam roller' },
   foam_angel:{ name:'Foam Roller Snow Angels', sets:2, reps:8, type:'breath', rest:30, tempo:'one rep per slow breath',
@@ -4403,6 +4409,10 @@ const PX_EXERCISES = {
 };
 
 const PX_ROUTINES = [
+  { id:'magfest', name:'MAGFest Daily', mins:10, freq:'daily', weeks:'to Jan 7, 2027',
+    src:'MAGFest Shape-Up Plan',
+    desc:'Ten minutes every day until MAGFest. Swap in the PT\'s exercises once you have them.',
+    ex:['chin_tuck','wall_angel','doorway','foam_ext','band_pull'] },
   { id:'sheaf', name:'SHEAF Spine Strengthening', mins:35, freq:'3× per week', weeks:'6 months',
     src:'Katzman et al., Phys Ther 2016 — the most rigorously tested kyphosis protocol',
     desc:'The full multimodal programme: strengthening, mobility and alignment. 2 sets to momentary fatigue at rep 8.',
@@ -4629,6 +4639,7 @@ function _pxFinish() {
   const cut=new Date(); cut.setDate(cut.getDate()-365);
   postureLog=postureLog.filter(s=>s.date>=cut.toISOString().split('T')[0]);
   _addXP(xp,null); playLevelUpSound(); _awardLinkedCurrentXP('Fix Posture',xp);
+  _mfAutoTickPosture();
   document.getElementById('px-progress-bar').style.width='100%';
   document.getElementById('px-progress-lbl').textContent='Complete';
   document.getElementById('px-body').innerHTML=`
@@ -4818,7 +4829,9 @@ try { localStorage.removeItem('uc-signal-key'); } catch(e) {}
 // magfestPrep: { <prep item id>: true }   (one-off booth tasks, done or not)
 let magfestLog  = {};
 let magfestPrep = {};
-const MF_START = '2026-11-10';
+let magfestWeights = {};               // { 'YYYY-MM-DD': lbs }
+const MF_START = '2026-11-10';         // first logged day — keeps Nov 10–22 undimmed in the grid
+const MF_PLAN_START = '2026-11-23';    // Monday of week 1 of the Shape-Up Plan
 const MF_EVENT = '2027-01-07';
 const MF_XP = 15;
 
@@ -4829,36 +4842,68 @@ function _mfLocalDate(d) {           // local calendar date (not UTC)
 function _mfDate(str) { const [y, m, d] = str.split('-').map(Number); return new Date(y, m - 1, d); }
 function _mfDaysBetween(a, b) { return Math.round((_mfDate(b) - _mfDate(a)) / 86400000); }
 
-// Phase by week of the plan
+// Phase by date (Shape-Up Plan)
 function _mfPhase(dateStr) {
-  const wk = Math.floor(_mfDaysBetween(MF_START, dateStr) / 7) + 1;
-  if (dateStr >= '2026-12-29') return { wk, name: 'Taper', rounds: 2, steps: '7k', note: 'Nothing new or hard. Show up fresh.' };
-  if (wk <= 2) return { wk, name: 'Build habit', rounds: 2, steps: '6–7k', note: 'Just show up.' };
-  if (wk <= 6) return { wk, name: 'Build', rounds: 3, steps: '8–10k', note: 'Three rounds, more steps.' };
-  return { wk, name: 'Hold steady', rounds: 3, steps: '8–10k', note: 'Keep it going, no new stuff.' };
+  const wk = Math.floor(_mfDaysBetween(MF_PLAN_START, dateStr) / 7) + 1;
+  if (dateStr < '2026-11-23') return { wk: 0, name: 'Get started', steps: '6k', note: 'Day-1 photo and weigh-in. Learn the posture routine.' };
+  if (dateStr < '2026-12-07') return { wk, name: 'Build habit', steps: '6k', note: 'Just show up. Go light on the lifts.' };
+  if (dateStr < '2026-12-21') return { wk, name: 'Build', steps: '8k', note: 'Add a little weight to anything that felt easy.' };
+  if (dateStr < '2027-01-04') return { wk, name: 'Hold steady', steps: '10k', note: 'Convention-floor pace. Nothing new.' };
+  return { wk, name: 'MAGFest week', steps: '10k', note: 'One easy lift, then rest. Show up fresh.' };
 }
 
-// Items for a given date. Mon=1 … Sun=0
+// Items for a given date. Sun=0 … Sat=6. Log keys: posture, walk, strength (gym lift), bjj, weighin
 function _mfItemsFor(dateStr) {
   const dow = _mfDate(dateStr).getDay();
   const ph = _mfPhase(dateStr);
-  const items = [{ key: 'posture', label: 'Posture routine', sub: '10 min, morning' }];
-  const walk = { 1: 30, 4: 30, 5: 45, 6: 60 }[dow];
-  if (walk) items.push({ key: 'walk', label: 'Walk ' + walk + ' min', sub: 'aim ' + ph.steps + ' steps' });
+  const taper = ph.name === 'MAGFest week';
+  const items = [{ key: 'posture', label: 'Posture routine', sub: '10 min · MAGFest Daily' }];
+
+  if (dow === 1)
+    items.push({ key: 'strength', label: 'Lift A (gym)', sub: taper ? 'easy, light weights' : '40 min' });
+  if (dow === 4 && !taper)
+    items.push({ key: 'strength', label: 'Lift B (gym)', sub: '40 min' });
+  if ((dow === 2 || dow === 3) && !taper)
+    items.push({ key: 'bjj', label: 'BJJ 6am', sub: 'no class? walk instead' });
+  if (dow === 5) items.push({ key: 'walk', label: 'Easy walk 30 min', sub: 'aim ' + ph.steps + ' steps' });
+  else if (dow === 6) items.push({ key: 'walk', label: 'Long walk 45–60 min, outside', sub: 'aim ' + ph.steps + ' steps' });
   else if (dow !== 0) items.push({ key: 'walk', label: 'Steps', sub: 'aim ' + ph.steps });
-  if (dow === 1 || dow === 4 || dow === 6)
-    items.push({ key: 'strength', label: 'Home strength session', sub: ph.rounds + ' rounds' + (ph.name === 'Taper' ? ', easy' : '') });
-  if (dow === 2 || dow === 3)
-    items.push({ key: 'bjj', label: 'BJJ 6am', sub: 'optional · chest stretch after' });
+
+  if (dow === 0) items.push({ key: 'weighin', label: 'Weekly weigh-in', sub: 'same time, look at the trend' });
   return items;
 }
 
+const MF_LIFTS = {
+  A: { name: 'Lift A', day: 1, ex: [
+    ['Goblet squat', '3 × 10'],
+    ['One-arm dumbbell row', '3 × 10 each side'],
+    ['Push-ups (on a bench if needed)', '3 × 8–12'],
+    ['Romanian deadlift (dumbbells)', '3 × 10'],
+    ['Face pulls or band pull-aparts', '3 × 15'],
+    ['Plank', '3 × 30 sec'],
+  ]},
+  B: { name: 'Lift B', day: 4, ex: [
+    ['Split squat', '3 × 8 each leg'],
+    ['Lat pulldown (or band pulldown)', '3 × 10'],
+    ['Incline dumbbell press', '3 × 10'],
+    ['Glute bridge', '3 × 12'],
+    ['Reverse fly (chest on an incline bench)', '3 × 12'],
+    ['Dead bug', '3 × 8 each side'],
+  ]},
+};
+
+const MF_FIT = [
+  { id: 'fit_day1',  label: 'Day-1 side-view posture photo and starting weigh-in', due: '2026-11-22' },
+  { id: 'fit_pt',    label: "Find the PT's exercises, or book a follow-up",          due: '2026-11-22' },
+  { id: 'fit_half',  label: 'Halfway check: compare posture photo with day 1',       due: '2026-12-20' },
+  { id: 'fit_shoes', label: 'Pick comfortable shoes for four days at the booth',     due: '2027-01-03' },
+  { id: 'fit_final', label: 'Final posture photo and weigh-in',                      due: '2027-01-06' },
+];
+
 const MF_PREP = [
   { id: 'shipment', label: 'Get tracking on the Alibaba booth print shipment', due: '2026-11-17' },
-  { id: 'tokens',   label: 'Order arcade tokens and tournament medals',        due: '2026-11-17' },
+  { id: 'tokens',   label: 'Order tournament medals',                         due: '2026-11-17' },
   { id: 'qr',       label: 'Make Steam / demo QR code for backdrop and table', due: '2026-11-24' },
-  { id: 'vgmlic',   label: 'Check sample pack license allows performance use', due: '2026-11-24' },
-  { id: 'vgm',      label: 'Submit track to Indie VGM Showcase',               due: '2026-12-01' },
   { id: 'scoreqr',  label: 'Demo build with QR score submission',              due: '2026-12-08' },
   { id: 'kiosk',    label: 'Kiosk mode: auto-launch, attract, clean reset, no exit', due: '2026-12-08' },
   { id: 'board',    label: 'Leaderboard works offline on both machines',       due: '2026-12-13' },
@@ -4869,6 +4914,65 @@ const MF_PREP = [
   { id: 'dryrun',   label: 'Full booth dry run at home with both mini PCs',    due: '2027-01-02' },
   { id: 'spares',   label: 'Pack spares: controllers, cables, power strips, USB build', due: '2027-01-05' },
 ];
+
+// One-time data fix (Nov 2026): print shipment has arrived. Flag stops it re-applying if unticked later.
+function _mfMigrate() {
+  if (!magfestPrep._mig_nov19) { magfestPrep.shipment = true; magfestPrep._mig_nov19 = true; }
+}
+
+function _mfAutoTickPosture() {
+  const today = _mfLocalDate(new Date());
+  const log = magfestLog[today] || (magfestLog[today] = {});
+  if (!log.posture) { log.posture = true; _addXP(MF_XP); }
+  renderMagfest();
+}
+
+function setMagfestWeight(v) {
+  const today = _mfLocalDate(new Date());
+  const n = parseFloat(v);
+  if (isNaN(n) || n <= 0) delete magfestWeights[today];
+  else magfestWeights[today] = Math.round(n * 10) / 10;
+  renderMagfest();
+  cloudSave();
+}
+
+function _mfWeightSummary() {
+  const dates = Object.keys(magfestWeights).filter(d => magfestWeights[d] > 0).sort();
+  if (!dates.length) return '';
+  const start = magfestWeights[dates[0]], latest = magfestWeights[dates[dates.length - 1]];
+  const diff = Math.round((latest - start) * 10) / 10;
+  const chg = diff === 0 ? '±0' : (diff > 0 ? '+' : '−') + Math.abs(diff);
+  const cell = (lbl, val) => `<div style="flex:1;text-align:center;padding:8px 4px;border:1px solid var(--border);border-radius:8px">
+    <div style="font-family:'Rajdhani',sans-serif;font-size:1.125rem;font-weight:700;color:var(--text)">${val}</div>
+    <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;letter-spacing:1px">${lbl}</div></div>`;
+  return `<div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin:12px 0 6px">WEIGHT · LBS</div>
+    <div style="display:flex;gap:6px">${cell('START ' + _mfShort(dates[0]).toUpperCase(), start)}${cell('LATEST ' + _mfShort(dates[dates.length - 1]).toUpperCase(), latest)}${cell('CHANGE', chg)}</div>`;
+}
+
+function _mfLiftsHTML(dow) {
+  const order = dow === 4 ? ['B', 'A'] : ['A', 'B'];
+  return order.map(k => {
+    const L = MF_LIFTS[k], isToday = L.day === dow;
+    return `<div>
+      <div style="font-size:0.625rem;font-family:'Share Tech Mono',monospace;letter-spacing:1px;color:${isToday ? 'var(--purple)' : 'var(--text3)'};margin-bottom:4px">${L.name.toUpperCase()} · ${L.day === 1 ? 'MONDAY' : 'THURSDAY'}${isToday ? ' · TODAY' : ''}</div>
+      ${L.ex.map(([n, s]) => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:0.75rem;color:var(--text2);line-height:1.8">
+        <span>${n}</span><span style="color:var(--text3);font-family:'Share Tech Mono',monospace;font-size:0.6875rem;white-space:nowrap">${s}</span></div>`).join('')}
+    </div>`;
+  }).join('');
+}
+
+function _mfChecklist(list, today) {
+  const open = list.filter(p => !magfestPrep[p.id]).sort((a, b) => a.due.localeCompare(b.due));
+  const done = list.filter(p => magfestPrep[p.id]).sort((a, b) => a.due.localeCompare(b.due));
+  return `<div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:2px">${done.length}/${list.length} DONE</div>` +
+    open.map(p => {
+      const late = p.due < today, soon = !late && _mfDaysBetween(today, p.due) <= 3;
+      const sub = late ? `<span style="color:var(--red)">overdue · was due ${_mfShort(p.due)}</span>`
+                : soon ? `<span style="color:var(--amber)">due ${_mfShort(p.due)}</span>` : 'by ' + _mfShort(p.due);
+      return _mfRow(false, p.label, sub, `toggleMagfestPrep('${p.id}')`);
+    }).join('') +
+    done.map(p => _mfRow(true, p.label, '', `toggleMagfestPrep('${p.id}')`, 'var(--teal)')).join('');
+}
 
 function _mfShort(dateStr) {
   return _mfDate(dateStr).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
@@ -4896,7 +5000,7 @@ function renderMagfest() {
     cd.innerHTML = `<div style="display:flex;align-items:baseline;gap:10px">
         <div style="font-family:'Rajdhani',sans-serif;font-size:2.25rem;font-weight:700;color:var(--purple);line-height:1">${days}</div>
         <div style="font-size:0.75rem;color:var(--text2)">day${days === 1 ? '' : 's'} to go</div></div>
-      <div style="font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-top:6px">WEEK ${Math.max(1, ph.wk)} · ${ph.name.toUpperCase()} · ${ph.note}</div>`;
+      <div style="font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-top:6px">${ph.wk >= 1 ? 'WEEK ' + ph.wk + ' · ' : ''}${ph.name.toUpperCase()} · ${ph.note}</div>`;
   } else if (days >= -3) {
     cd.innerHTML = `<div style="font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;color:var(--amber)">It's MAGFest. Go get 'em.</div>`;
   } else {
@@ -4905,8 +5009,19 @@ function renderMagfest() {
 
   // Today
   const log = magfestLog[today] || {};
-  el.innerHTML = _mfItemsFor(today).map(it =>
-    _mfRow(!!log[it.key], it.label, it.sub, `toggleMagfestDaily('${it.key}')`)).join('');
+  el.innerHTML = _mfItemsFor(today).map(it => {
+    let sub = it.sub;
+    if (it.key === 'posture')
+      sub += ` · <span onclick="event.stopPropagation();showPage('posture');startPostureSession('magfest')" style="color:var(--purple);text-decoration:underline;cursor:pointer">start ▶</span>`;
+    if (it.key === 'weighin' && log.weighin) {
+      const w = magfestWeights[today];
+      sub += `<div style="margin-top:6px;display:flex;align-items:center;gap:6px" onclick="event.stopPropagation()">
+        <input class="field-input" type="number" inputmode="decimal" step="0.1" min="0" placeholder="lbs" value="${w != null ? w : ''}"
+          onclick="event.stopPropagation()" onchange="setMagfestWeight(this.value)" style="width:96px;padding:5px 8px;font-size:0.8125rem">
+        <span style="font-size:0.625rem;color:var(--text3)">lbs</span></div>`;
+    }
+    return _mfRow(!!log[it.key], it.label, sub, `toggleMagfestDaily('${it.key}')`);
+  }).join('');
 
   // Last 7 days strip
   const strip = [];
@@ -4923,20 +5038,16 @@ function renderMagfest() {
   }
   document.getElementById('mf-week').innerHTML =
     `<div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-bottom:6px">LAST 7 DAYS</div>
-     <div style="display:flex;gap:4px">${strip.join('')}</div>`;
+     <div style="display:flex;gap:4px">${strip.join('')}</div>` + _mfWeightSummary();
 
-  // Booth prep: open items by due date, done items at the bottom
-  const open = MF_PREP.filter(p => !magfestPrep[p.id]).sort((a, b) => a.due.localeCompare(b.due));
-  const done = MF_PREP.filter(p => magfestPrep[p.id]);
-  document.getElementById('mf-prep').innerHTML =
-    `<div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:2px">${done.length}/${MF_PREP.length} DONE</div>` +
-    open.map(p => {
-      const late = p.due < today, soon = !late && _mfDaysBetween(today, p.due) <= 3;
-      const sub = late ? `<span style="color:var(--red)">overdue · was due ${_mfShort(p.due)}</span>`
-                : soon ? `<span style="color:var(--amber)">due ${_mfShort(p.due)}</span>` : 'by ' + _mfShort(p.due);
-      return _mfRow(false, p.label, sub, `toggleMagfestPrep('${p.id}')`);
-    }).join('') +
-    done.map(p => _mfRow(true, p.label, '', `toggleMagfestPrep('${p.id}')`, 'var(--teal)')).join('');
+  // Milestones + booth prep: open items by due date, done at the bottom
+  const fitEl = document.getElementById('mf-fit');
+  if (fitEl) fitEl.innerHTML = _mfChecklist(MF_FIT, today);
+  document.getElementById('mf-prep').innerHTML = _mfChecklist(MF_PREP, today);
+
+  // Gym sessions: today's lift first
+  const liftEl = document.getElementById('mf-lifts');
+  if (liftEl) liftEl.innerHTML = _mfLiftsHTML(_mfDate(today).getDay());
 }
 
 function toggleMagfestDaily(key) {
