@@ -1000,6 +1000,26 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
 
 <div id="voice-listen" onclick="stopVoiceTask()"></div>
 
+<!-- RESET ALL DATA -->
+<div class="modal-overlay" id="modal-reset-all">
+  <div class="modal" style="border-color:rgba(239,68,68,0.5)">
+    <div class="modal-title"><span style="color:#ef4444" id="reset-title">Reset all data?</span><button class="modal-close" onclick="closeModal('reset-all')">✕</button></div>
+    <div id="reset-step1">
+      <div style="font-size:0.8125rem;color:var(--text2);line-height:1.6;margin-bottom:10px"><strong style="color:#ef4444">Warning 1 of 2.</strong> This permanently deletes everything on <strong>every device</strong> signed in to this account:</div>
+      <div style="font-size:0.75rem;color:var(--text3);line-height:1.8;padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px">Currents · habits and their history · tasks and subtasks · XP and level · energy check-ins · posture sessions and custom exercises · MAGFest logs, milestones and weights · mantras</div>
+      <div style="font-size:0.75rem;color:var(--text3);line-height:1.6;margin-bottom:4px">Your theme and text size stay. A full backup file downloads first, so you can restore it later with Import Data.</div>
+      <button class="modal-save" onclick="_resetStep2()" style="background:#ef4444;box-shadow:none">Download backup and continue</button>
+      <button class="modal-save" onclick="closeModal('reset-all')" style="background:var(--surf2);box-shadow:none;border:1px solid var(--border);color:var(--text2)">Cancel</button>
+    </div>
+    <div id="reset-step2" style="display:none">
+      <div style="font-size:0.8125rem;color:var(--text2);line-height:1.6;margin-bottom:10px"><strong style="color:#ef4444">Warning 2 of 2.</strong> This cannot be undone. Type <strong style="font-family:'Share Tech Mono',monospace;color:#ef4444">RESET</strong> to confirm.</div>
+      <input class="field-input" id="reset-confirm-input" autocomplete="off" autocapitalize="characters" placeholder="RESET" oninput="_resetCheckInput()" style="font-family:'Share Tech Mono',monospace;letter-spacing:2px;text-align:center">
+      <button class="modal-save" id="reset-final-btn" disabled onclick="_doResetAll()" style="background:#ef4444;box-shadow:none;opacity:0.35">Delete everything</button>
+      <button class="modal-save" onclick="closeModal('reset-all')" style="background:var(--surf2);box-shadow:none;border:1px solid var(--border);color:var(--text2)">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <!-- QUICK ADD TASK -->
 <div class="modal-overlay" id="modal-quick-task">
   <div class="modal">
@@ -1207,6 +1227,10 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
     </div>
     <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
     <div id="import-status" style="font-size:0.75rem;color:var(--teal);font-family:'Share Tech Mono',monospace;margin-top:6px;min-height:16px"></div>
+
+    <div class="modal-section" style="color:var(--red)">Danger Zone</div>
+    <div style="font-size:0.75rem;color:var(--text3);margin-bottom:8px">Delete all your data and start from scratch, on every device.</div>
+    <button onclick="openResetAll()" style="width:100%;padding:10px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.45);border-radius:8px;color:#ef4444;font-size:0.8125rem;cursor:pointer;font-family:'Exo 2',sans-serif;font-weight:600">Reset All Data…</button>
 
     <button class="modal-save" onclick="closeModal('settings')">Done</button>
   </div>
@@ -3384,14 +3408,8 @@ function buildGoalDropdown(selectId, selectedValue) {
   };
 }
 function exportData() {
-  const data = {
-    version: 1,
-    exportedAt: new Date().toISOString(),
-    goals, habits, tasks,
-    energyFactors, habitCompletions,
-    quotes,
-    nextGoalId, nextHabitId, nextTaskId
-  };
+  const data = { version: 2, exportedAt: new Date().toISOString(),
+                 ..._sanitize(_collectState()), xpRestoredV1: _xpRestored };
   const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
@@ -3401,6 +3419,58 @@ function exportData() {
   URL.revokeObjectURL(url);
 }
 
+function openResetAll() {
+  closeModal('settings');
+  document.getElementById('reset-step1').style.display = '';
+  document.getElementById('reset-step2').style.display = 'none';
+  document.getElementById('reset-title').textContent = 'Reset all data?';
+  openModal('reset-all');
+}
+function _resetStep2() {
+  try { exportData(); } catch (e) { console.error('Backup failed', e); }
+  document.getElementById('reset-step1').style.display = 'none';
+  document.getElementById('reset-step2').style.display = '';
+  document.getElementById('reset-title').textContent = 'Are you sure?';
+  const inp = document.getElementById('reset-confirm-input');
+  inp.value = ''; _resetCheckInput();
+  setTimeout(() => inp.focus(), 50);
+}
+function _resetCheckInput() {
+  const ok = document.getElementById('reset-confirm-input').value.trim().toUpperCase() === 'RESET';
+  const btn = document.getElementById('reset-final-btn');
+  btn.disabled = !ok; btn.style.opacity = ok ? '1' : '0.35';
+}
+async function _doResetAll() {
+  if (document.getElementById('reset-confirm-input').value.trim().toUpperCase() !== 'RESET') return;
+  const btn = document.getElementById('reset-final-btn');
+  btn.disabled = true; btn.textContent = 'Deleting…';
+  // Wipe in-memory state (theme / text size stay)
+  goals = []; habits = []; tasks = []; quotes = []; mantras = [];
+  energyCheckins = []; postureLog = []; habitCompletions = {};
+  magfestLog = {}; magfestPrep = { _mig_nov19: true }; magfestWeights = {};
+  customExercises = {}; customRoutines = [];
+  pinnedTaskIds = new Set(); dailyTaskIds = new Set(); dailyTaskDate = '';
+  nextGoalId = 1; nextHabitId = 1; nextTaskId = 1; _nextCustomExId = 1; _nextCustomRoutineId = 1;
+  totalXP = 0; _lastLevel = 1; vacation = false; pinLimit = 0;
+  _xpRestored = true; _resetAt = Date.now();
+  clearTimeout(_saveTimer); _saveTimer = null; clearTimeout(_retryTimer); _retryTimer = null; _saveQueued = false;
+  try {
+    if (_currentUser && !_offlineMode) {
+      const saveId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+      // Plain overwrite on purpose: no merge with the old cloud copy
+      await db.collection('users').doc(_currentUser.uid).set(_buildSavePayload(saveId));
+      _lastSaveId = saveId;
+    }
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Delete everything';
+    showToast('Reset failed: ' + (err.code || err.message) + '. Nothing was changed in the cloud.');
+    return;
+  }
+  ['uc-pinned','uc-daily','uc-daily-date','uc-yesterday-check','uc-sections','uc-daily-collapsed']
+    .forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+  location.reload();
+}
+
 function importData(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -3408,6 +3478,16 @@ function importData(event) {
   reader.onload = e => {
     try {
       const data = JSON.parse(e.target.result);
+      if (data.version === 2) {
+        _applyState(data);
+        _xpRestored = true;
+        _rebuildAll();
+        _renderSettingsFactors();
+        document.getElementById('import-status').style.color = 'var(--teal)';
+        document.getElementById('import-status').textContent = `✓ Restored everything from ${file.name}`;
+        cloudSave();
+        return;
+      }
       if (data.version !== 1) throw new Error('Unknown format');
       goals            = data.goals            ?? [];
       habits           = data.habits           ?? [];
@@ -3428,6 +3508,7 @@ function importData(event) {
       _renderQuoteBanner();
       updateXPBar();
       document.getElementById('import-status').textContent = `✓ Imported from ${file.name}`;
+      cloudSave();
     } catch(err) {
       document.getElementById('import-status').style.color = 'var(--red)';
       document.getElementById('import-status').textContent = '✕ Invalid file — import failed';
@@ -3810,6 +3891,7 @@ function _sanitize(obj) {
 let _syncBase = { xp: 0, habitId: 1, taskId: 1, goalId: 1 };
 let _xpRestored = false;
 let _saveQueued = false;
+let _resetAt = 0;   // when this account's data was last wiped (from any device)
 function _setSyncBase(d) {
   _syncBase = { xp: d.totalXP ?? totalXP, habitId: d.nextHabitId ?? nextHabitId,
                 taskId: d.nextTaskId ?? nextTaskId, goalId: d.nextGoalId ?? nextGoalId };
@@ -3870,6 +3952,7 @@ function _doCloudSave() {
   _saveInFlight = true;
   return db.runTransaction(tx => tx.get(ref).then(snap => {
     const r = snap.exists ? snap.data() : null;
+    if (r && (r.resetAt || 0) > _resetAt) { const e = new Error('reset elsewhere'); e.code = 'reset'; throw e; }
     if (r && r.saveId && _lastSaveId && r.saveId !== _lastSaveId) { _mergeRemote(r); merged = true; }
     written = _buildSavePayload(saveId);
     tx.set(ref, written);
@@ -3883,6 +3966,13 @@ function _doCloudSave() {
     })
     .catch(err => {
       _saveInFlight = false;
+      if (err.code === 'reset') {   // data was wiped on another device: drop local copy, load the fresh one
+        _saveQueued = false;
+        _setSyncBar('Data was reset on another device — loading', 'rgba(240,90,90,0.15)');
+        _cloudLoaded = false; _loadInFlight = false;
+        _loadFromCloud(_currentUser.uid);
+        return;
+      }
       _setSyncBar('⚠ Save failed: ' + (err.code || err.message) + ' — retrying', 'rgba(240,90,90,0.15)');
       console.error('Save error:', err);
       clearTimeout(_retryTimer);
@@ -3893,8 +3983,8 @@ function _doCloudSave() {
     });
 }
 
-function _buildSavePayload(saveId) {
-  const raw = {
+function _collectState() {
+  return {
     goals, habits, tasks, quotes,
     labels, mantras, totalXP,
     lastSeenLevel: _lastLevel,
@@ -3913,9 +4003,13 @@ function _buildSavePayload(saveId) {
     dailyCollapsed: localStorage.getItem('uc-daily-collapsed') || '0',
     quoteIndex,
   };
-  const data = _sanitize(raw);
+}
+
+function _buildSavePayload(saveId) {
+  const data = _sanitize(_collectState());
   data.saveId = saveId;
   data.xpRestoredV1 = _xpRestored;
+  data.resetAt = _resetAt;
   data.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
   return data;
 }
@@ -3923,6 +4017,80 @@ function _buildSavePayload(saveId) {
 function _serializeCheckinState() {
   // Sets aren't JSON-serializable — convert factors arrays (already arrays)
   return checkinState;
+}
+
+function _applyState(d) {
+  goals            = d.goals            ?? [];
+  habits           = d.habits           ?? [];
+  tasks            = d.tasks            ?? [];
+  quotes           = d.quotes           ?? [];
+  labels           = Array.isArray(d.labels) ? d.labels : labels;
+  mantras          = Array.isArray(d.mantras) ? d.mantras : [];
+  if (d.totalXP !== undefined) totalXP = d.totalXP;
+  _xpRestored = !!d.xpRestoredV1;
+  // Restore lastSeenLevel so level-up popup doesn't re-fire on other devices
+  if (d.lastSeenLevel !== undefined) _lastLevel = d.lastSeenLevel;
+  energyCheckins   = Array.isArray(d.energyCheckins) ? d.energyCheckins : [];
+  energyCheckins.forEach(ec => { if (ec && ec.time) ec.date = _localDateStr(new Date(ec.time)); });
+  postureLog = Array.isArray(d.postureLog) ? d.postureLog : [];
+  magfestLog  = (d.magfestLog  && typeof d.magfestLog  === 'object') ? d.magfestLog  : {};
+  magfestPrep = (d.magfestPrep && typeof d.magfestPrep === 'object') ? d.magfestPrep : {};
+  magfestWeights = (d.magfestWeights && typeof d.magfestWeights === 'object') ? d.magfestWeights : {};
+  _mfMigrate();
+  customExercises = (d.customExercises && typeof d.customExercises==='object') ? d.customExercises : {};
+  customRoutines = Array.isArray(d.customRoutines) ? d.customRoutines : [];
+  if (d._nextCustomExId) _nextCustomExId = d._nextCustomExId;
+  if (d._nextCustomRoutineId) _nextCustomRoutineId = d._nextCustomRoutineId;
+  // Handle legacy energyFactors (strings) vs new schema (objects)
+  if (Array.isArray(d.energyFactors) && d.energyFactors.length > 0) {
+    if (typeof d.energyFactors[0] === 'string') {
+      // Legacy strings — keep default object schema, don't overwrite
+    } else {
+      // Validate objects have required fields before using
+      const valid = d.energyFactors.every(f => f && typeof f.name === 'string');
+      if (valid) energyFactors = d.energyFactors;
+    }
+  }
+  checkinState    = d.checkinState     ?? checkinState;
+  // Ensure factors are always plain arrays after Firestore load
+  for (const slot of ['morning','afternoon','evening']) {
+    if (checkinState[slot] && !Array.isArray(checkinState[slot].factors)) {
+      checkinState[slot].factors = [];
+    }
+  }
+  habitCompletions = d.habitCompletions ?? {};
+  vacation     = d.vacation     ?? false;
+  nextGoalId       = d.nextGoalId       ?? 1;
+  nextHabitId      = d.nextHabitId      ?? 1;
+  nextTaskId       = d.nextTaskId       ?? 1;
+  pinnedTaskIds    = new Set(d.pinnedTaskIds ?? []);
+  if (typeof d.pinLimit === 'number') pinLimit = d.pinLimit;
+  // Normalize habit fields that may be missing on older records
+  habits = habits.map(h => ({
+    ...h,
+    days:          Array.isArray(h.days)          ? h.days          : [],
+    streakData:    Array.isArray(h.streakData)    ? h.streakData    : [],
+    completionLog: (h.completionLog && typeof h.completionLog === 'object') ? h.completionLog : {},
+    links:         Array.isArray(h.links)         ? h.links         : [],
+  }));
+  goals = goals.map(g => ({
+    ...g,
+    links: Array.isArray(g.links) ? g.links : [],
+    subgoals: Array.isArray(g.subgoals) ? g.subgoals : [],
+  }));
+  dailyTaskIds     = new Set(d.dailyTaskIds  ?? []);
+  dailyTaskDate    = d.dailyTaskDate    ?? '';
+  // Restore preferences from cloud
+  if (d.theme)    { localStorage.setItem('uc-theme', d.theme); loadTheme(); }
+  if (d.textSize) { localStorage.setItem('uc-textsize', d.textSize); loadTextSize(); }
+  if (d.quoteIndex !== undefined) quoteIndex = d.quoteIndex;
+  if (d.dailyCollapsed === '1') {
+    localStorage.setItem('uc-daily-collapsed', '1');
+    const body = document.getElementById('daily-body');
+    const chev = document.getElementById('daily-chevron');
+    if (body) body.style.display = 'none';
+    if (chev) chev.style.transform = 'rotate(-90deg)';
+  }
 }
 
 // ── Load from Firestore ────────────────────────────────────
@@ -3948,77 +4116,8 @@ function _loadFromCloud(uid, opts = {}) {
       if (doc.exists) {
         const d = doc.data();
         _lastSaveId = d.saveId || null;
-        goals            = d.goals            ?? [];
-        habits           = d.habits           ?? [];
-        tasks            = d.tasks            ?? [];
-        quotes           = d.quotes           ?? [];
-        labels           = Array.isArray(d.labels) ? d.labels : labels;
-        mantras          = Array.isArray(d.mantras) ? d.mantras : [];
-        if (d.totalXP !== undefined) totalXP = d.totalXP;
-        _xpRestored = !!d.xpRestoredV1;
-        // Restore lastSeenLevel so level-up popup doesn't re-fire on other devices
-        if (d.lastSeenLevel !== undefined) _lastLevel = d.lastSeenLevel;
-        energyCheckins   = Array.isArray(d.energyCheckins) ? d.energyCheckins : [];
-        energyCheckins.forEach(ec => { if (ec && ec.time) ec.date = _localDateStr(new Date(ec.time)); });
-        postureLog = Array.isArray(d.postureLog) ? d.postureLog : [];
-        magfestLog  = (d.magfestLog  && typeof d.magfestLog  === 'object') ? d.magfestLog  : {};
-        magfestPrep = (d.magfestPrep && typeof d.magfestPrep === 'object') ? d.magfestPrep : {};
-        magfestWeights = (d.magfestWeights && typeof d.magfestWeights === 'object') ? d.magfestWeights : {};
-        _mfMigrate();
-        customExercises = (d.customExercises && typeof d.customExercises==='object') ? d.customExercises : {};
-        customRoutines = Array.isArray(d.customRoutines) ? d.customRoutines : [];
-        if (d._nextCustomExId) _nextCustomExId = d._nextCustomExId;
-        if (d._nextCustomRoutineId) _nextCustomRoutineId = d._nextCustomRoutineId;
-        // Handle legacy energyFactors (strings) vs new schema (objects)
-        if (Array.isArray(d.energyFactors) && d.energyFactors.length > 0) {
-          if (typeof d.energyFactors[0] === 'string') {
-            // Legacy strings — keep default object schema, don't overwrite
-          } else {
-            // Validate objects have required fields before using
-            const valid = d.energyFactors.every(f => f && typeof f.name === 'string');
-            if (valid) energyFactors = d.energyFactors;
-          }
-        }
-        checkinState    = d.checkinState     ?? checkinState;
-        // Ensure factors are always plain arrays after Firestore load
-        for (const slot of ['morning','afternoon','evening']) {
-          if (checkinState[slot] && !Array.isArray(checkinState[slot].factors)) {
-            checkinState[slot].factors = [];
-          }
-        }
-        habitCompletions = d.habitCompletions ?? {};
-        vacation     = d.vacation     ?? false;
-        nextGoalId       = d.nextGoalId       ?? 1;
-        nextHabitId      = d.nextHabitId      ?? 1;
-        nextTaskId       = d.nextTaskId       ?? 1;
-        pinnedTaskIds    = new Set(d.pinnedTaskIds ?? []);
-        if (typeof d.pinLimit === 'number') pinLimit = d.pinLimit;
-        // Normalize habit fields that may be missing on older records
-        habits = habits.map(h => ({
-          ...h,
-          days:          Array.isArray(h.days)          ? h.days          : [],
-          streakData:    Array.isArray(h.streakData)    ? h.streakData    : [],
-          completionLog: (h.completionLog && typeof h.completionLog === 'object') ? h.completionLog : {},
-          links:         Array.isArray(h.links)         ? h.links         : [],
-        }));
-        goals = goals.map(g => ({
-          ...g,
-          links: Array.isArray(g.links) ? g.links : [],
-          subgoals: Array.isArray(g.subgoals) ? g.subgoals : [],
-        }));
-        dailyTaskIds     = new Set(d.dailyTaskIds  ?? []);
-        dailyTaskDate    = d.dailyTaskDate    ?? '';
-        // Restore preferences from cloud
-        if (d.theme)    { localStorage.setItem('uc-theme', d.theme); loadTheme(); }
-        if (d.textSize) { localStorage.setItem('uc-textsize', d.textSize); loadTextSize(); }
-        if (d.quoteIndex !== undefined) quoteIndex = d.quoteIndex;
-        if (d.dailyCollapsed === '1') {
-          localStorage.setItem('uc-daily-collapsed', '1');
-          const body = document.getElementById('daily-body');
-          const chev = document.getElementById('daily-chevron');
-          if (body) body.style.display = 'none';
-          if (chev) chev.style.transform = 'rotate(-90deg)';
-        }
+        _resetAt = d.resetAt || 0;
+        _applyState(d);
         // Check if stored energy is from today — reset if it's a new day
         _cloudLoaded = true; // set before anything below can trigger a save
         _checkEnergyReset(d.energyDate || '');
