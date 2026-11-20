@@ -1228,9 +1228,13 @@ let pinnedTaskIds = new Set(JSON.parse(localStorage.getItem('uc-pinned') || '[]'
 let dailyTaskIds  = new Set(JSON.parse(localStorage.getItem('uc-daily')  || '[]'));
 let dailyTaskDate = localStorage.getItem('uc-daily-date') || '';
 
-function _todayStr() {
-  return new Date().toISOString().split('T')[0]; // YYYY-MM-DD, consistent everywhere
+// All day keys are the LOCAL calendar date. (toISOString() is UTC, which rolled the
+// app over to "tomorrow" at 7pm Eastern and broke habits, the yesterday popup and energy.)
+function _localDateStr(d) {
+  const z = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + z(d.getMonth() + 1) + '-' + z(d.getDate());
 }
+function _todayStr() { return _localDateStr(new Date()); }
 
 function _initDailyReset() {
   const today = _todayStr();
@@ -1263,12 +1267,8 @@ function _resetHabitsDoneIfNewDay() {
 }
 
 function _checkEnergyReset(cloudDate) {
-  const today = _todayStr();
-  if (cloudDate !== today) {
-    // Filter out any checkins not from today (keep historical)
-    energyCheckins = energyCheckins.filter(c => c.date === today);
-    cloudSave();
-  }
+  // History is kept; today's views filter by date. (This used to delete every
+  // check-in not from today on the first load of each day.)
 }
 
 function _saveDailyState() {
@@ -1919,7 +1919,7 @@ function getMult(c){return c>=0.9?1.5:c>=0.7?1.25:c>=0.5?1.0:0.75}
 function _habitMissedYesterday(h) {
   // Returns true if habit was scheduled yesterday but not completed
   const y = new Date(); y.setDate(y.getDate() - 1);
-  const yKey = y.toISOString().split('T')[0];
+  const yKey = _localDateStr(y);
   const yDow = (y.getDay() + 6) % 7;
   if (!(h.days||[]).includes(yDow)) return false; // not scheduled yesterday
   return !(h.completionLog||{})[yKey]; // scheduled but not done
@@ -1958,7 +1958,7 @@ function renderHabits() {
   const monday = new Date(now); monday.setDate(now.getDate() - todayDow);
   const viewDate = new Date(monday); viewDate.setDate(monday.getDate() + selectedDay);
   viewDate.setHours(0,0,0,0);
-  const viewDateKey = viewDate.toISOString().split('T')[0];
+  const viewDateKey = _localDateStr(viewDate);
   const isFuture = viewDate > now; // future day this week — locked
 
   const _isDoneFor = h => {
@@ -2063,7 +2063,7 @@ function toggleHabit(id, sourceEl) {
   const monday = new Date(now); monday.setDate(now.getDate() - todayDow);
   const viewDate = new Date(monday); viewDate.setDate(monday.getDate() + selectedDay);
   viewDate.setHours(0,0,0,0);
-  const viewKey = viewDate.toISOString().split('T')[0];
+  const viewKey = _localDateStr(viewDate);
   const isToday = selectedDay === todayDow;
   if (viewDate > now) { showToast("Can't complete a future day"); return; }
 
@@ -2104,7 +2104,7 @@ function buildCalendar() {
   const days = [];
   for (let i = 29; i >= 0; i--) {
     const d = new Date(today); d.setDate(d.getDate() - i);
-    days.push({ date: d, key: d.toISOString().split('T')[0], dow: (d.getDay()+6)%7 });
+    days.push({ date: d, key: _localDateStr(d), dow: (d.getDay()+6)%7 });
   }
 
   const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -2177,7 +2177,7 @@ function buildCalendar() {
 function recalcStreaks() {
   const today = new Date();
   today.setHours(0,0,0,0);
-  const todayKey = today.toISOString().split('T')[0];
+  const todayKey = _localDateStr(today);
 
   // ── Per-habit streaks ──────────────────────────────────
   // Each habit has h.completionLog = { 'YYYY-MM-DD': true }
@@ -2190,7 +2190,7 @@ function recalcStreaks() {
       d.setDate(d.getDate() - i);
       const dow = (d.getDay() + 6) % 7; // Mon=0
       if (!(h.days||[]).includes(dow)) continue; // not scheduled — skip without breaking streak
-      const key = d.toISOString().split('T')[0];
+      const key = _localDateStr(d);
       const done = (i === 0) ? h.done : !!h.completionLog[key];
       if (done) streak++;
       else break;
@@ -2208,7 +2208,7 @@ function recalcStreaks() {
     const d = new Date(today);
     d.setDate(d.getDate() - i);
     const dow = (d.getDay() + 6) % 7;
-    const key = d.toISOString().split('T')[0];
+    const key = _localDateStr(d);
     const scheduled = habits.filter(h => (h.days||[]).includes(dow));
     if (!scheduled.length) continue; // no habits that day — skip, don't break
     const allDone = scheduled.every(h => {
@@ -2225,7 +2225,7 @@ function recalcStreaks() {
     const d = new Date(today);
     d.setDate(d.getDate() - i);
     const dow = (d.getDay() + 6) % 7;
-    const key = d.toISOString().split('T')[0];
+    const key = _localDateStr(d);
     const scheduled = habits.filter(h => (h.days||[]).includes(dow));
     scheduled.forEach(h => {
       weekScheduled++;
@@ -2260,7 +2260,7 @@ function prepTaskModal(id) {
   const today = new Date();
   if (t && t.daysUntilDue !== null && t.daysUntilDue !== undefined) {
     const due = new Date(today.getTime() + t.daysUntilDue*86400000);
-    document.getElementById('task-due-input').value = due.toISOString().split('T')[0];
+    document.getElementById('task-due-input').value = _localDateStr(due);
   } else {
     document.getElementById('task-due-input').value = '';
   }
@@ -2937,8 +2937,9 @@ function _addSessionToLog(task, goal, mins) {
   // Award linked current XP
   if (goal) {
     const g = goals.find(x => x.name === goal);
-    if (g) { _addCurrentXP(g, xp); renderGoals(); cloudSave(); }
+    if (g) { _addCurrentXP(g, xp); renderGoals(); }
   }
+  cloudSave();
   const item = document.createElement('div');
   item.className = 'slog-item';
   item.innerHTML = `
@@ -3373,6 +3374,7 @@ function buildGoalDropdown(selectId, selectedValue) {
         };
         goals.push(newGoal);
         renderGoals();
+        cloudSave();
         // Rebuild dropdown and select the new goal
         buildGoalDropdown(selectId, newGoal.name);
       } else {
@@ -3394,7 +3396,7 @@ function exportData() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = `undercurrent-${new Date().toISOString().split('T')[0]}.json`;
+  a.download = `undercurrent-${_localDateStr(new Date())}.json`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -3493,11 +3495,22 @@ let totalXP = 0;
 let _lastLevel = 1;
 
 function updateXPBar() {
-  let xp = 0;
-  habits.forEach(h => { if (h.done) xp += XP_HABIT[h.diff] || 30; });
-  tasks.forEach(t  => { if (t.done) xp += XP_TASK[t.priority] || 20; });
-  totalXP = xp;
+  // Display only. totalXP is a running total kept by _addXP/_removeXP.
+  // (This used to recount XP from whatever was checked right now, wiping history on every load.)
   _refreshXPBar();
+}
+
+// One-time: rebuild a floor for total XP from the logs, since the old updateXPBar reset it.
+function _xpFromHistory() {
+  let xp = 0;
+  habits.forEach(h => { xp += Object.keys(h.completionLog || {}).length * (XP_HABIT[h.diff] || 30); });
+  tasks.forEach(t => { if (t.done) xp += XP_TASK[t.priority] || 20; });
+  Object.values(magfestLog || {}).forEach(day => { xp += Object.values(day || {}).filter(Boolean).length * MF_XP; });
+  xp += Object.keys(magfestPrep || {}).filter(k => k[0] !== '_' && magfestPrep[k] === true).length * 25;
+  (postureLog || []).forEach(s => { const n = s.setsDone || 0; xp += n>=16?70 : n>=10?50 : n>=6?35 : 20; });
+  const perDay = {}; (energyCheckins || []).forEach(e => { perDay[e.date] = (perDay[e.date] || 0) + 1; });
+  xp += Object.values(perDay).filter(n => n >= 3).length * 50;
+  return xp;
 }
 
 function _refreshXPBar() {
@@ -3788,11 +3801,99 @@ function _sanitize(obj) {
   }));
 }
 
+// ── Multi-device merge ─────────────────────────────────────
+// Saves are a read-check-write transaction. If another device saved since this one
+// last synced, its changes are merged in first instead of being overwritten.
+// Logs (habit completions, check-ins, posture, MAGFest, weights) are unioned; items
+// created on the other device are added; XP earned on both devices is added up.
+// For the same task/goal edited on both devices, this device's version wins.
+let _syncBase = { xp: 0, habitId: 1, taskId: 1, goalId: 1 };
+let _xpRestored = false;
+let _saveQueued = false;
+function _setSyncBase(d) {
+  _syncBase = { xp: d.totalXP ?? totalXP, habitId: d.nextHabitId ?? nextHabitId,
+                taskId: d.nextTaskId ?? nextTaskId, goalId: d.nextGoalId ?? nextGoalId };
+}
+function _mergeRemote(r) {
+  const today = _todayStr();
+  // Items: add ones the other device created; skip ones deleted here; union habit logs.
+  const mergeList = (local, remote, baseNext, localNext, remoteNext, key, onBoth) => {
+    let next = Math.max(localNext || 1, remoteNext || 1);
+    (remote || []).forEach(ri => {
+      const li = local.find(x => x.id === ri.id);
+      if (li && (li[key] === ri[key] || ri.id < baseNext)) { onBoth && onBoth(li, ri); return; }
+      if (!li && ri.id < baseNext) return;                 // existed before, deleted on this device
+      local.push(li ? { ...ri, id: next++ } : ri);         // new on the other device (re-id on clash)
+    });
+    return next;
+  };
+  nextHabitId = mergeList(habits, r.habits, _syncBase.habitId, nextHabitId, r.nextHabitId, 'name', (l, x) => {
+    l.completionLog = { ...(x.completionLog || {}), ...(l.completionLog || {}) };
+    l.done = !!l.completionLog[today];
+  });
+  nextTaskId = mergeList(tasks, r.tasks, _syncBase.taskId, nextTaskId, r.nextTaskId, 'text');
+  nextGoalId = mergeList(goals, r.goals, _syncBase.goalId, nextGoalId, r.nextGoalId, 'name', (l, x) => {
+    if ((x.level||1) > (l.level||1) || ((x.level||1) === (l.level||1) && (x.xp||0) > (l.xp||0))) { l.level = x.level; l.xp = x.xp; }
+  });
+  // Logs
+  const byId = new Map(energyCheckins.map(e => [e.id, e]));
+  (r.energyCheckins || []).forEach(e => { if (!byId.has(e.id)) energyCheckins.push(e); });
+  const pk = s => JSON.stringify([s.date, s.routineId, s.durationMin, s.setsDone]);
+  const pSeen = new Set(postureLog.map(pk));
+  (r.postureLog || []).forEach(s => { if (!pSeen.has(pk(s))) postureLog.push(s); });
+  Object.entries(r.magfestLog || {}).forEach(([ds, day]) => {
+    const l = magfestLog[ds] || (magfestLog[ds] = {});
+    Object.entries(day || {}).forEach(([k, v]) => { if (v) l[k] = true; });
+  });
+  Object.entries(r.magfestPrep || {}).forEach(([k, v]) => { if (v && !(k in magfestPrep)) magfestPrep[k] = v; });
+  Object.entries(r.magfestWeights || {}).forEach(([k, v]) => { if (!(k in magfestWeights)) magfestWeights[k] = v; });
+  Object.entries(r.habitCompletions || {}).forEach(([k, v]) => { habitCompletions[k] = Math.max(habitCompletions[k] || 0, v); });
+  (r.mantras || []).forEach(m => { if (!mantras.includes(m)) mantras.push(m); });
+  Object.entries(r.customExercises || {}).forEach(([k, v]) => { if (!customExercises[k]) customExercises[k] = v; });
+  (r.customRoutines || []).forEach(cr => { if (!customRoutines.some(x => x.id === cr.id)) customRoutines.push(cr); });
+  // XP: other device's total + what this device earned since it last synced
+  if (typeof r.totalXP === 'number') totalXP = r.totalXP + (totalXP - _syncBase.xp);
+  if (r.xpRestoredV1) _xpRestored = true;
+  _setSyncBase(r);
+  _syncBase.habitId = nextHabitId; _syncBase.taskId = nextTaskId; _syncBase.goalId = nextGoalId;
+}
+
 function _doCloudSave() {
   clearTimeout(_saveTimer);
   _saveTimer = null;
   if (!_currentUser || _offlineMode || !_cloudLoaded) return Promise.resolve();
+  if (_saveInFlight) { _saveQueued = true; return Promise.resolve(); } // one write at a time
   _setSyncBar('↑ Saving…', 'rgba(157,127,245,0.15)');
+  const ref = db.collection('users').doc(_currentUser.uid);
+  const saveId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  let merged = false, written = null;
+  _saveInFlight = true;
+  return db.runTransaction(tx => tx.get(ref).then(snap => {
+    const r = snap.exists ? snap.data() : null;
+    if (r && r.saveId && _lastSaveId && r.saveId !== _lastSaveId) { _mergeRemote(r); merged = true; }
+    written = _buildSavePayload(saveId);
+    tx.set(ref, written);
+  })).then(() => {
+      _saveInFlight = false;
+      _lastSaveId = saveId;
+      _setSyncBase(written);
+      if (merged) { _rebuildAll(); _setSyncBar('✓ Synced · merged changes from another device', 'rgba(45,212,191,0.12)'); setTimeout(() => _setSyncBar(null), 3000); }
+      else { _setSyncBar('✓ Synced', 'rgba(45,212,191,0.12)'); setTimeout(() => _setSyncBar(null), 2000); }
+      if (_saveQueued) { _saveQueued = false; _doCloudSave(); }
+    })
+    .catch(err => {
+      _saveInFlight = false;
+      _setSyncBar('⚠ Save failed: ' + (err.code || err.message) + ' — retrying', 'rgba(240,90,90,0.15)');
+      console.error('Save error:', err);
+      clearTimeout(_retryTimer);
+      _retryTimer = setTimeout(() => {
+        _retryTimer = null;
+        if (!_saveTimer) _doCloudSave();
+      }, 10000);
+    });
+}
+
+function _buildSavePayload(saveId) {
   const raw = {
     goals, habits, tasks, quotes,
     labels, mantras, totalXP,
@@ -3813,28 +3914,10 @@ function _doCloudSave() {
     quoteIndex,
   };
   const data = _sanitize(raw);
-  const saveId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   data.saveId = saveId;
+  data.xpRestoredV1 = _xpRestored;
   data.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
-  _lastSaveId = saveId;
-  _saveInFlight = true;
-  return db.collection('users').doc(_currentUser.uid).set(data)
-    .then(() => {
-      _saveInFlight = false;
-      _setSyncBar('✓ Synced', 'rgba(45,212,191,0.12)');
-      setTimeout(() => _setSyncBar(null), 2000);
-    })
-    .catch(err => {
-      _saveInFlight = false;
-      _setSyncBar('⚠ Save failed: ' + err.code + ' — retrying', 'rgba(240,90,90,0.15)');
-      console.error('Save error:', err);
-      // Retry in 10s unless a newer save has been queued meanwhile
-      clearTimeout(_retryTimer);
-      _retryTimer = setTimeout(() => {
-        _retryTimer = null;
-        if (!_saveTimer) _doCloudSave();
-      }, 10000);
-    });
+  return data;
 }
 
 function _serializeCheckinState() {
@@ -3872,9 +3955,11 @@ function _loadFromCloud(uid, opts = {}) {
         labels           = Array.isArray(d.labels) ? d.labels : labels;
         mantras          = Array.isArray(d.mantras) ? d.mantras : [];
         if (d.totalXP !== undefined) totalXP = d.totalXP;
+        _xpRestored = !!d.xpRestoredV1;
         // Restore lastSeenLevel so level-up popup doesn't re-fire on other devices
         if (d.lastSeenLevel !== undefined) _lastLevel = d.lastSeenLevel;
         energyCheckins   = Array.isArray(d.energyCheckins) ? d.energyCheckins : [];
+        energyCheckins.forEach(ec => { if (ec && ec.time) ec.date = _localDateStr(new Date(ec.time)); });
         postureLog = Array.isArray(d.postureLog) ? d.postureLog : [];
         magfestLog  = (d.magfestLog  && typeof d.magfestLog  === 'object') ? d.magfestLog  : {};
         magfestPrep = (d.magfestPrep && typeof d.magfestPrep === 'object') ? d.magfestPrep : {};
@@ -3937,7 +4022,15 @@ function _loadFromCloud(uid, opts = {}) {
         // Check if stored energy is from today — reset if it's a new day
         _cloudLoaded = true; // set before anything below can trigger a save
         _checkEnergyReset(d.energyDate || '');
+        let _needSave = false;
+        if (!_xpRestored) {
+          const floor = _xpFromHistory();
+          if (floor > totalXP) totalXP = floor;
+          _xpRestored = true; _needSave = true;
+        }
         _rebuildAll();
+        _setSyncBase(d);
+        if (_needSave) cloudSave();
         // Check yesterday popup after cloud data is loaded
         setTimeout(_checkYesterdayPopup, 800);
         _setSyncBar('✓ Data loaded', 'rgba(45,212,191,0.12)');
@@ -4097,7 +4190,7 @@ function buildReview() {
       const d = new Date(today);
       d.setDate(d.getDate() - (weeksAgo * 7) - i);
       const dow = (d.getDay() + 6) % 7;
-      const key = d.toISOString().split('T')[0];
+      const key = _localDateStr(d);
       const isToday = weeksAgo === 0 && i === 0;
       let done = 0, sched = 0;
       habits.forEach(h => {
@@ -4460,12 +4553,12 @@ function renderPosture() {
   if (!statsEl) return;
   const today = _todayStr();
   const weekAgo = new Date(); weekAgo.setDate(weekAgo.getDate()-6);
-  const weekKey = weekAgo.toISOString().split('T')[0];
+  const weekKey = _localDateStr(weekAgo);
   const thisWeek = postureLog.filter(s => s.date >= weekKey).length;
   let streak = 0;
   for (let i=0;i<400;i++){
     const d=new Date(); d.setDate(d.getDate()-i);
-    const k=d.toISOString().split('T')[0];
+    const k=_localDateStr(d);
     if (postureLog.some(s=>s.date===k)) streak++;
     else if (i>0) break;
   }
@@ -4637,7 +4730,7 @@ function _pxFinish() {
   postureLog.push({date:_todayStr(),routineId:_pxRoutine.id,routineName:_pxRoutine.name,
     exercises:_pxRoutine.ex.length,setsDone:sets,durationMin:mins});
   const cut=new Date(); cut.setDate(cut.getDate()-365);
-  postureLog=postureLog.filter(s=>s.date>=cut.toISOString().split('T')[0]);
+  postureLog=postureLog.filter(s=>s.date>=_localDateStr(cut));
   _addXP(xp,null); playLevelUpSound(); _awardLinkedCurrentXP('Fix Posture',xp);
   _mfAutoTickPosture();
   document.getElementById('px-progress-bar').style.width='100%';
@@ -5072,13 +5165,14 @@ function toggleMagfestPrep(id) {
 let _yesterdayChecked = {}; // {habitId: true/false}
 
 function _checkYesterdayPopup() {
+  if (!_offlineMode && !_cloudLoaded) return;   // wait for real data (was running on the empty pre-load state)
   const today = _todayStr();
   const lastSeen = localStorage.getItem('uc-yesterday-check');
-  if (lastSeen === today) return; // already shown today
+  if (lastSeen && lastSeen >= today) return; // already shown today (>= also covers old UTC-dated values)
 
   // Get yesterday's date and day-of-week
   const yDate = new Date(); yDate.setDate(yDate.getDate() - 1);
-  const yKey = yDate.toISOString().split('T')[0];
+  const yKey = _localDateStr(yDate);
   const yDow = (yDate.getDay() + 6) % 7;
 
   // Find habits scheduled yesterday that have no completion log entry
@@ -5135,7 +5229,7 @@ function _toggleYesterdayHabit(id, el) {
 
 function submitYesterday() {
   const yDate = new Date(); yDate.setDate(yDate.getDate() - 1);
-  const yKey  = yDate.toISOString().split('T')[0];
+  const yKey  = _localDateStr(yDate);
   const yDow  = (yDate.getDay() + 6) % 7;
   let changed = false;
   for (const [idStr, done] of Object.entries(_yesterdayChecked)) {
@@ -5144,12 +5238,17 @@ function submitYesterday() {
     const h  = habits.find(x => x.id === id);
     if (!h) continue;
     if (!h.completionLog) h.completionLog = {};
+    if (h.completionLog[yKey]) continue;          // already logged (e.g. on another device)
     h.completionLog[yKey] = true;
     habitCompletions[yKey] = (habitCompletions[yKey]||0) + 1;
+    const xpAmt = XP_HABIT[h.diff] || 30;
+    _addXP(xpAmt, null);
+    _itemCurrents(h).forEach(n => _awardLinkedCurrentXP(n, xpAmt));
     changed = true;
   }
-  if (changed) { recalcStreaks(); renderHabits(); cloudSave(); }
+  if (changed) { recalcStreaks(); renderHabits(); buildCalendar(); }
   dismissYesterday();
+  cloudSave();
 }
 
 function dismissYesterday() {
@@ -5199,14 +5298,17 @@ if (localStorage.getItem('uc-daily-collapsed') === '1') {
   document.getElementById('daily-body').style.display = 'none';
   document.getElementById('daily-chevron').style.transform = 'rotate(-90deg)';
 }
+let _tick = 0;
 setInterval(() => {
   _initDailyReset();
   _resetHabitsDoneIfNewDay();
   _resetToToday();
   renderDailyTasks();
+  if (++_tick % 3 === 0 && document.visibilityState === 'visible') _refreshFromCloud(); // pick up other devices every ~3 min
+  if (_cloudLoaded && localStorage.getItem('uc-yesterday-check') !== _todayStr()) _checkYesterdayPopup(); // new day while open
 }, 60000);
-// Check yesterday popup after data settles
-setTimeout(_checkYesterdayPopup, 1200);
+// Yesterday popup: offline mode checks here; signed-in users get it after the cloud load
+setTimeout(() => { if (_offlineMode) _checkYesterdayPopup(); }, 1200);
 
 // Bottom nav pagination — update dots on swipe
 (function(){
