@@ -24,7 +24,7 @@
   })();
 </script>
 <title>UNDERCURRENT</title>
-<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600&family=Inter:wght@400;500;600;700&family=DM+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 /* ── DEFAULT THEME: Synthwave (purple/pink) ── */
@@ -107,7 +107,7 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 .topbar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--purple2),var(--pink2),transparent);opacity:0.5}
 .logo{font-family:'Rajdhani',sans-serif;font-size:1.25rem;font-weight:700;letter-spacing:3px;background:linear-gradient(135deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent;text-transform:uppercase;min-width:0;flex-shrink:1}
 .topbar-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.top-btn{background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:0.75rem;color:var(--text2);cursor:pointer;font-family:'Share Tech Mono',monospace;letter-spacing:1px;text-transform:uppercase;transition:all 0.15s}
+.top-btn{background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:5px 10px;font-size:0.75rem;color:var(--text2);cursor:pointer;font-family:'Inter',sans-serif;letter-spacing:1px;text-transform:uppercase;transition:all 0.15s}
 #voice-btn.listening{background:rgba(239,68,68,0.18);border-color:rgba(239,68,68,0.6);animation:vpulse 1.1s ease-in-out infinite}
 @keyframes vpulse{0%,100%{box-shadow:0 0 0 0 rgba(239,68,68,0.5)}50%{box-shadow:0 0 0 6px rgba(239,68,68,0)}}
 #voice-listen{display:none;position:fixed;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top));z-index:700;max-width:92%;padding:10px 16px;background:var(--bg2);border:1px solid rgba(239,68,68,0.5);border-radius:12px;font-size:0.8125rem;color:var(--text2);box-shadow:0 8px 24px rgba(0,0,0,0.45);cursor:pointer}
@@ -129,14 +129,14 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 /* ── SIDEBAR (desktop only) ── */
 .sidebar{width:var(--sidebar-w);background:var(--bg2);border-right:1px solid var(--border);display:none;flex-direction:column;flex-shrink:0;overflow-y:auto;position:relative}
 .sidebar::after{content:'';position:absolute;top:0;right:0;width:1px;height:100%;background:linear-gradient(180deg,transparent,var(--purple2),var(--pink2),transparent);opacity:0.3}
-.sidebar-section{font-size:0.625rem;color:var(--text3);letter-spacing:3px;text-transform:uppercase;padding:16px 16px 6px;font-family:'Share Tech Mono',monospace}
-.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;color:var(--text3);font-size:0.8125rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;font-family:'Share Tech Mono',monospace;border-left:2px solid transparent;transition:all 0.15s;position:relative}
+.sidebar-section{font-size:0.625rem;color:var(--text3);letter-spacing:3px;text-transform:uppercase;padding:16px 16px 6px;font-family:'Inter',sans-serif}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;color:var(--text3);font-size:0.8125rem;font-weight:500;letter-spacing:1px;text-transform:uppercase;font-family:'Inter',sans-serif;border-left:2px solid transparent;transition:all 0.15s;position:relative}
 .sidebar-item:hover{color:var(--text2);background:rgba(157,127,245,0.04)}
 .sidebar-item.active{color:var(--purple);border-left-color:var(--purple);background:rgba(157,127,245,0.06)}
 .sidebar-icon{font-size:1.0rem;width:18px;text-align:center}
 .sidebar-bottom{margin-top:auto;padding:14px 16px;border-top:1px solid var(--border)}
 .sidebar-flux{background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:10px 12px}
-.sidebar-flux-lbl{font-size:0.625rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;font-family:'Share Tech Mono',monospace}
+.sidebar-flux-lbl{font-size:0.625rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;font-family:'Inter',sans-serif}
 .sidebar-flux-val{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;color:var(--amber);margin-top:2px}
 
 /* ── CONTENT ── */
@@ -153,7 +153,7 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 .bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;cursor:pointer;color:var(--text3);transition:color 0.15s;min-width:0}
 .bnav-item.active{color:var(--purple)}
 .bnav-icon{font-size:1.25rem;line-height:1}
-.bnav-label{font-size:0.625rem;letter-spacing:1.5px;text-transform:uppercase;font-family:'Share Tech Mono',monospace;white-space:nowrap}
+.bnav-label{font-size:0.625rem;letter-spacing:1.5px;text-transform:uppercase;font-family:'Inter',sans-serif;white-space:nowrap}
 .bnav-dots{display:flex;justify-content:center;gap:6px;padding:5px 0 3px}
 .bnav-dot{width:5px;height:5px;border-radius:50%;background:var(--surf3);transition:background 0.2s,width 0.2s}
 .bnav-dot.active{background:var(--purple);width:16px;border-radius:3px}
@@ -161,8 +161,8 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 /* ── CARDS ── */
 .card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;position:relative;overflow:hidden}
 .card-accent::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--purple2),var(--pink),transparent);opacity:0.7}
-.card-title{font-size:0.6875rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:12px;font-family:'Share Tech Mono',monospace;display:flex;justify-content:space-between;align-items:center}
-.add-btn{font-size:0.6875rem;color:var(--purple);background:rgba(157,127,245,0.08);border:1px solid rgba(157,127,245,0.2);border-radius:5px;padding:3px 9px;cursor:pointer;font-family:'Share Tech Mono',monospace;transition:all 0.15s;white-space:nowrap}
+.card-title{font-size:0.6875rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--text3);margin-bottom:12px;font-family:'Inter',sans-serif;display:flex;justify-content:space-between;align-items:center}
+.add-btn{font-size:0.6875rem;color:var(--purple);background:rgba(157,127,245,0.08);border:1px solid rgba(157,127,245,0.2);border-radius:5px;padding:3px 9px;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;white-space:nowrap}
 .add-btn:hover{background:rgba(157,127,245,0.15)}
 
 /* ── 2-COL GRID (desktop only, applied via JS class) ── */
@@ -170,8 +170,8 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 
 /* ── SORT ── */
 .sort-bar{display:flex;gap:5px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
-.sort-lbl{font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace}
-.sort-chip{font-size:0.6875rem;padding:4px 10px;border-radius:16px;background:var(--surf2);border:1px solid var(--border);color:var(--text3);cursor:pointer;font-family:'Share Tech Mono',monospace;transition:all 0.15s;white-space:nowrap}
+.sort-lbl{font-size:0.6875rem;color:var(--text3);font-family:'Inter',sans-serif}
+.sort-chip{font-size:0.6875rem;padding:4px 10px;border-radius:16px;background:var(--surf2);border:1px solid var(--border);color:var(--text3);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;white-space:nowrap}
 .sort-chip.active{background:rgba(157,127,245,0.12);border-color:rgba(157,127,245,0.35);color:var(--purple)}
 
 /* ── BARS ── */
@@ -186,8 +186,8 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 .goal-card:hover{border-color:rgba(157,127,245,0.4)}
 .goal-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--purple2),var(--pink))}
 .goal-name{font-family:'Rajdhani',sans-serif;font-size:1.1875rem;font-weight:700;color:var(--text);letter-spacing:1px}
-.goal-xp{background:rgba(157,127,245,0.12);border:1px solid rgba(157,127,245,0.25);border-radius:6px;padding:2px 8px;font-size:0.75rem;color:var(--purple);font-family:'Share Tech Mono',monospace}
-.goal-tag{font-size:0.6875rem;padding:2px 7px;border-radius:4px;font-family:'Share Tech Mono',monospace;text-transform:uppercase}
+.goal-xp{background:rgba(157,127,245,0.12);border:1px solid rgba(157,127,245,0.25);border-radius:6px;padding:2px 8px;font-size:0.75rem;color:var(--purple);font-family:'Inter',sans-serif}
+.goal-tag{font-size:0.6875rem;padding:2px 7px;border-radius:4px;font-family:'Inter',sans-serif;text-transform:uppercase}
 .gt-h{background:rgba(45,212,191,0.1);color:var(--teal);border:1px solid rgba(45,212,191,0.2)}
 
 /* ── HABITS ── */
@@ -200,21 +200,21 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 .habit-name{font-size:0.9375rem;font-weight:500;color:var(--text);margin-bottom:4px}
 .habit-name.done{color:var(--text3);text-decoration:line-through}
 .habit-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.badge{font-size:0.6875rem;font-weight:700;letter-spacing:1px;padding:2px 7px;border-radius:4px;text-transform:uppercase;font-family:'Share Tech Mono',monospace}
+.badge{font-size:0.6875rem;font-weight:700;letter-spacing:1px;padding:2px 7px;border-radius:4px;text-transform:uppercase;font-family:'Inter',sans-serif}
 .bd-easy{background:rgba(45,212,191,0.1);color:var(--teal)}
 .bd-med{background:rgba(157,127,245,0.1);color:var(--purple)}
 .bd-hard{background:rgba(240,109,176,0.1);color:var(--pink)}
 .bd-goal{background:rgba(245,166,35,0.1);color:var(--amber)}
 .bd-ro{background:rgba(245,166,35,0.1);color:var(--amber);border:1px solid rgba(245,166,35,0.2)}
 .bd-rs{background:rgba(240,90,90,0.08);color:var(--red);border:1px solid rgba(240,90,90,0.2)}
-.mult-badge{font-size:0.6875rem;color:var(--teal);font-family:'Share Tech Mono',monospace;background:rgba(45,212,191,0.07);border:1px solid rgba(45,212,191,0.18);border-radius:4px;padding:2px 6px}
+.mult-badge{font-size:0.6875rem;color:var(--teal);font-family:'Inter',sans-serif;background:rgba(45,212,191,0.07);border:1px solid rgba(45,212,191,0.18);border-radius:4px;padding:2px 6px}
 .streak-row{display:flex;gap:3px;margin-top:6px;align-items:center;flex-wrap:wrap}
 .sdot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
-.streak-lbl{font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-left:4px}
+.streak-lbl{font-size:0.6875rem;color:var(--text3);font-family:'Inter',sans-serif;margin-left:4px}
 .streak-summary{display:flex;gap:8px;align-items:center;padding:10px 14px;background:linear-gradient(135deg,rgba(157,127,245,0.06),rgba(240,109,176,0.04));border:1px solid rgba(157,127,245,0.15);border-radius:10px}
 .day-tabs{display:flex;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;border-bottom:1px solid var(--border)}
 .day-tabs::-webkit-scrollbar{display:none}
-.dtab{padding:6px 13px;font-size:0.75rem;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;letter-spacing:1.5px;text-transform:uppercase;font-family:'Share Tech Mono',monospace;white-space:nowrap;transition:all 0.15s;user-select:none}
+.dtab{padding:6px 13px;font-size:0.75rem;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;letter-spacing:1.5px;text-transform:uppercase;font-family:'Inter',sans-serif;white-space:nowrap;transition:all 0.15s;user-select:none}
 .dtab.active{color:var(--purple);border-bottom-color:var(--purple)}
 .dtab.is-today{position:relative}
 .dtab.is-today::after{content:'';position:absolute;top:3px;right:5px;width:4px;height:4px;border-radius:50%;background:var(--teal)}
@@ -222,7 +222,7 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 /* ── GITHUB CALENDAR ── */
 
 /* ── TASKS ── */
-.task-section-lbl{font-size:0.6875rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 0 6px;font-family:'Share Tech Mono',monospace}
+.task-section-lbl{font-size:0.6875rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:10px 0 6px;font-family:'Inter',sans-serif}
 .ps-high{color:var(--pink)}.ps-med{color:var(--amber)}.ps-low{color:var(--teal)}
 .task-row{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--border);transition:opacity 0.15s,background 0.15s}
 .drag-handle{font-size:1.125rem;color:var(--border2);cursor:grab;padding:2px 2px 0 0;flex-shrink:0;touch-action:none;user-select:none;line-height:1;letter-spacing:-1px}
@@ -232,16 +232,16 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 .subtask-row .scheck{width:14px;height:14px;border-radius:4px;border:1.5px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.5625rem;color:#fff;transition:all 0.15s}
 .subtask-row.done .scheck{background:var(--teal);border-color:var(--teal)}
 .subtask-row.done span.st{text-decoration:line-through;color:var(--text3)}
-.st-prog{display:inline-block;font-size:0.625rem;font-family:'Share Tech Mono',monospace;color:var(--text3);margin-left:8px}
+.st-prog{display:inline-block;font-size:0.625rem;font-family:'Inter',sans-serif;color:var(--text3);margin-left:8px}
 .habit-row.has-lbl,.task-row.has-lbl,.daily-row.has-lbl{position:relative;padding-left:11px;background:var(--ltint)}
 .habit-row.has-lbl::before,.task-row.has-lbl::before,.daily-row.has-lbl::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:2px;background:var(--lbar)}
 .habit-row.missed-warning.has-lbl::before{display:none}
 .goal-card.has-gc::before{background:var(--gc)}
 .goal-card.has-gc{border-color:color-mix(in srgb,var(--gc) 30%,transparent)}
-.lbl-badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:0.625rem;font-family:'Share Tech Mono',monospace;color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,transparent);border:1px solid color-mix(in srgb,var(--lc) 35%,transparent)}
+.lbl-badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:0.625rem;font-family:'Inter',sans-serif;color:var(--lc);background:color-mix(in srgb,var(--lc) 14%,transparent);border:1px solid color-mix(in srgb,var(--lc) 35%,transparent)}
 .habit-row.missed-warning{border-left:3px solid #ef4444;background:rgba(239,68,68,0.06)}
 .habit-row.missed-warning .habit-name{color:#ef4444}
-.nmt-badge{padding:1px 7px;border-radius:10px;font-size:0.5625rem;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#ef4444;font-family:'Share Tech Mono',monospace}
+.nmt-badge{padding:1px 7px;border-radius:10px;font-size:0.5625rem;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.3);color:#ef4444;font-family:'Inter',sans-serif}
 .drag-over-top{border-top:2px solid var(--purple)!important}
 .drag-over-bottom{border-bottom:2px solid var(--purple)!important}
 .dragging{opacity:0.3}
@@ -251,11 +251,11 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 .task-body{flex:1;min-width:0}
 .task-text{font-size:0.875rem;color:var(--text);line-height:1.4;cursor:pointer}
 .task-text.done{color:var(--text3);text-decoration:line-through}
-.task-goal-link{font-size:0.75rem;color:var(--amber);font-family:'Share Tech Mono',monospace;margin-top:2px}
+.task-goal-link{font-size:0.75rem;color:var(--amber);font-family:'Inter',sans-serif;margin-top:2px}
 .task-due-row{display:flex;align-items:center;gap:6px;margin-top:4px}
-.task-due{font-size:0.75rem;font-family:'Share Tech Mono',monospace}
+.task-due{font-size:0.75rem;font-family:'Inter',sans-serif}
 .due-ok{color:var(--text3)}.due-soon{color:var(--amber)}.due-today{color:var(--pink)}.due-over{color:var(--red)}.due-done{color:var(--teal)}
-.overdue-badge{font-size:0.6875rem;background:rgba(240,90,90,0.12);border:1px solid rgba(240,90,90,0.25);color:var(--red);border-radius:4px;padding:1px 6px;font-family:'Share Tech Mono',monospace}
+.overdue-badge{font-size:0.6875rem;background:rgba(240,90,90,0.12);border:1px solid rgba(240,90,90,0.25);color:var(--red);border-radius:4px;padding:1px 6px;font-family:'Inter',sans-serif}
 .pdot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
 
 /* ── POMODORO ── */
@@ -263,7 +263,7 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 .pom-ring{width:150px;height:150px;position:relative;margin-bottom:16px}
 .pom-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
 .pom-time{font-family:'Rajdhani',sans-serif;font-size:2.0rem;font-weight:700;color:var(--text);letter-spacing:2px}
-.pom-phase{font-size:0.6875rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;font-family:'Share Tech Mono',monospace}
+.pom-phase{font-size:0.6875rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;font-family:'Inter',sans-serif}
 .btn{border:none;border-radius:8px;padding:10px 24px;font-size:0.8125rem;font-weight:700;cursor:pointer;letter-spacing:2px;text-transform:uppercase;font-family:'Rajdhani',sans-serif;transition:all 0.2s}
 .btn-p{background:linear-gradient(135deg,var(--purple2),var(--purple3));color:#fff;box-shadow:0 0 16px rgba(124,95,230,0.25)}
 .btn-p:hover{box-shadow:0 0 26px rgba(124,95,230,0.4);transform:translateY(-1px)}
@@ -277,7 +277,7 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 .elevel:hover{border-color:var(--border2);transform:scale(1.05)}
 .elevel.active{border-color:var(--purple);background:rgba(157,127,245,0.15)}
 .factors-grid{display:flex;flex-wrap:wrap;gap:5px}
-.factor-chip{font-size:0.75rem;padding:4px 9px;border-radius:16px;background:var(--surf2);border:1px solid var(--border);color:var(--text3);cursor:pointer;font-family:'Share Tech Mono',monospace;transition:all 0.15s}
+.factor-chip{font-size:0.75rem;padding:4px 9px;border-radius:16px;background:var(--surf2);border:1px solid var(--border);color:var(--text3);cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s}
 .factor-chip.active{background:rgba(157,127,245,0.1);border-color:rgba(157,127,245,0.3);color:var(--purple)}
 .trend-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}
 .trend-row:last-child{border-bottom:none}
@@ -313,13 +313,13 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 .star-btn.starred{color:var(--amber);background:rgba(245,166,35,0.1);border-color:rgba(245,166,35,0.3)}
 .daily-task-text{font-size:0.875rem;color:var(--text);line-height:1.4;flex:1}
 .daily-task-text.done{color:var(--text3);text-decoration:line-through}
-.daily-task-meta{font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-top:3px}
+.daily-task-meta{font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-top:3px}
 .section-chevron{font-size:0.8125rem;color:var(--text3);transition:transform 0.2s;display:inline-block;flex-shrink:0}
 /* ── THEME SWATCHES ── */
 .theme-swatch{border-radius:10px;padding:10px 8px;cursor:pointer;border:2px solid rgba(255,255,255,0.1);transition:all 0.15s;display:flex;align-items:flex-end;min-height:52px}
 .theme-swatch:hover{border-color:rgba(255,255,255,0.4);transform:scale(1.03)}
 .theme-swatch.active{border-color:var(--purple);box-shadow:0 0 12px rgba(157,127,245,0.4)}
-.swatch-name{font-size:0.5625rem;font-family:'Share Tech Mono',monospace;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.8);font-weight:600}
+.swatch-name{font-size:0.5625rem;font-family:'Inter',sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.8);font-weight:600}
 .modal-overlay{position:fixed;inset:0;background:rgba(7,5,15,0.85);z-index:500;display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.2s}
 .modal-overlay.open{opacity:1;pointer-events:all}
 .modal{background:var(--bg2);border:1px solid var(--border);border-top:1px solid var(--border2);border-radius:16px 16px 0 0;padding:20px;width:100%;max-width:540px;transform:translateY(100%);transition:transform 0.25s cubic-bezier(0.4,0,0.2,1);max-height:90vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--border) transparent}
@@ -327,21 +327,21 @@ body{height:100%;min-height:-webkit-fill-available;background:var(--bg);color:va
 .modal-title{font-family:'Rajdhani',sans-serif;font-size:1.1875rem;font-weight:700;color:var(--text);letter-spacing:2px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center}
 .modal-close{font-size:1.25rem;color:var(--text3);cursor:pointer;background:none;border:none;line-height:1;padding:0 4px;transition:color 0.15s}
 .modal-close:hover{color:var(--text)}
-.modal-section{font-size:0.6875rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;font-family:'Share Tech Mono',monospace;margin:14px 0 8px}
+.modal-section{font-size:0.6875rem;color:var(--text3);letter-spacing:2px;text-transform:uppercase;font-family:'Inter',sans-serif;margin:14px 0 8px}
 .modal-section:first-of-type{margin-top:0}
 .field-input{width:100%;background:var(--surf);border:1px solid var(--border);border-radius:8px;padding:10px 12px;font-size:0.9375rem;color:var(--text);font-family:'Exo 2',sans-serif;outline:none;transition:border-color 0.15s}
 .field-input:focus{border-color:var(--purple2)}
 .field-input::placeholder{color:var(--text3)}
 .field-row{display:flex;gap:8px}
 .opt-row{display:flex;gap:7px;flex-wrap:wrap}
-.opt-btn{padding:7px 13px;border-radius:8px;background:var(--surf);border:1px solid var(--border);color:var(--text2);font-size:0.8125rem;cursor:pointer;font-family:'Share Tech Mono',monospace;transition:all 0.15s;user-select:none}
+.opt-btn{padding:7px 13px;border-radius:8px;background:var(--surf);border:1px solid var(--border);color:var(--text2);font-size:0.8125rem;cursor:pointer;font-family:'Inter',sans-serif;transition:all 0.15s;user-select:none}
 .opt-btn:hover{border-color:var(--border2);color:var(--text)}
 .opt-btn.active{background:rgba(157,127,245,0.12);border-color:rgba(157,127,245,0.35);color:var(--purple)}
 .opt-btn.ro-active{background:rgba(245,166,35,0.1);border-color:rgba(245,166,35,0.3);color:var(--amber)}
 .opt-btn.rs-active{background:rgba(240,90,90,0.08);border-color:rgba(240,90,90,0.25);color:var(--red)}
 .modal-save{width:100%;margin-top:16px;padding:13px;border:none;border-radius:10px;background:linear-gradient(135deg,var(--purple2),var(--purple3));color:#fff;font-size:0.9375rem;font-weight:700;font-family:'Rajdhani',sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:box-shadow 0.2s}
 .modal-save:hover{box-shadow:0 0 28px rgba(124,95,230,0.4)}
-.modal-delete{width:100%;margin-top:8px;padding:10px;border:1px solid rgba(240,90,90,0.25);border-radius:10px;background:transparent;color:var(--red);font-size:0.8125rem;font-family:'Share Tech Mono',monospace;cursor:pointer;transition:background 0.15s}
+.modal-delete{width:100%;margin-top:8px;padding:10px;border:1px solid rgba(240,90,90,0.25);border-radius:10px;background:transparent;color:var(--red);font-size:0.8125rem;font-family:'Inter',sans-serif;cursor:pointer;transition:background 0.15s}
 .modal-delete:hover{background:rgba(240,90,90,0.08)}
 textarea.field-input{resize:none;min-height:70px}
 select.field-input{appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b5f8a' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
@@ -391,23 +391,89 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
   /* energy: checkins + trends side by side */
   .energy-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 }
+
+/* ══════════════════════════════════════
+   LAYOUT A + READABLE TYPE
+══════════════════════════════════════ */
+body{font-family:'Inter',system-ui,sans-serif}
+.card-title,.modal-section,.sort-chip,.opt-btn,.dtab,.sidebar-item,.sidebar-section,.sidebar-flux-lbl,.top-btn,.task-section-lbl,.bnav-label,.btn,.field-input,.sort-lbl,[style*="var(--mono)"]{font-family:'Inter',system-ui,sans-serif!important;letter-spacing:normal!important}
+.card-title,.modal-section,.dtab,.sidebar-item,.sidebar-section,.task-section-lbl,.bnav-label,.btn,.sort-lbl,.sidebar-flux-lbl,.top-btn{text-transform:none!important}
+.card-title{font-family:'DM Sans','Inter',sans-serif!important;font-size:1.0625rem;font-weight:700;color:var(--text);margin-bottom:10px;align-items:baseline}
+.ct-note{font:500 0.8125rem 'Inter',sans-serif;color:var(--text2)}
+.modal-section{font-size:0.8125rem;font-weight:600;color:var(--text2)}
+.modal-title{font-family:'DM Sans','Inter',sans-serif;letter-spacing:0}
+.sort-chip,.opt-btn{font-size:0.8125rem}
+.dtab{font-size:0.8125rem}
+.task-text{font-size:0.9375rem}
+.task-section-lbl{font-size:0.8125rem!important;font-weight:700}
+.btn{letter-spacing:0;font-size:0.9375rem}
+[style*="font-size:0.625rem"]{font-size:0.75rem!important}
+[style*="font-size:0.6875rem"]{font-size:0.8125rem!important}
+.pg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:4px 2px 0}
+.pg-title{font:700 1.75rem/1.1 'DM Sans','Inter',sans-serif;letter-spacing:-.3px;color:var(--text);margin:0}
+.pg-sub{color:var(--text2);font-size:0.875rem;margin-top:3px}
+.pg-add{background:var(--pink);color:var(--bg);border:0;border-radius:12px;padding:0 16px;min-height:44px;font:700 0.9375rem 'Inter',sans-serif;cursor:pointer;white-space:nowrap}
+.pg-add.ghost{background:var(--surf2);color:var(--text);border:1px solid var(--border)}
+.pg-back{background:none;border:0;color:var(--text2);font:600 0.9375rem 'Inter',sans-serif;cursor:pointer;min-height:40px;padding:0 8px 0 0}
+.card-up{border-color:var(--pink)}
+.un-row{display:flex;align-items:center;gap:12px;padding:4px 0}
+.un-check{width:26px;height:26px;flex:none;border-radius:8px;border:2px solid var(--text3);background:none;cursor:pointer}
+.un-check.r{border-radius:50%}
+.un-name{font-weight:600;font-size:1rem;color:var(--text)}
+.un-meta{font-size:0.8125rem;color:var(--text2);margin-top:2px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.empty-a{font-size:0.875rem;color:var(--text2);padding:6px 0}
+.seg{display:flex;background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:3px;gap:2px}
+.seg button{flex:1;min-height:40px;border:0;border-radius:9px;background:none;color:var(--text2);font:500 0.875rem 'Inter',sans-serif;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surf3);color:var(--text);font-weight:700}
+.plan-panel{display:none;flex-direction:column;gap:14px}
+.plan-panel.on{display:flex}
+.tool-row{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;background:none;border:0;border-top:1px solid var(--border);padding:12px 0;color:var(--text);text-align:left;cursor:pointer;font-family:'Inter',sans-serif}
+.card-title+.tool-row{border-top:0}
+.tool-row b{display:block;font-size:0.9375rem}
+.tool-row small{display:block;color:var(--text2);font-size:0.8125rem;margin-top:2px}
+.tool-go{color:var(--text3);font-size:1.5rem}
+.you-stats{display:flex;justify-content:space-around;text-align:center}
+.you-stats b{display:block;font:700 1.75rem/1.1 'DM Sans',sans-serif;color:var(--text)}
+.you-stats small{color:var(--text2);font-size:0.8125rem}
+.bnav-item{background:none;border:0;font-family:'Inter',sans-serif;min-height:56px;justify-content:center}
+.nav-ic{width:22px;height:22px}
+.bnav-label{font-size:0.75rem!important;font-weight:500}
+.bnav-item.active .bnav-label{font-weight:700}
+.sidebar-item .nav-ic{width:18px;height:18px;flex:none}
+.sidebar-item{font-size:0.9375rem}
+.due-pick{display:flex;flex-direction:column;gap:8px}
+.due-chips{display:flex;flex-wrap:wrap;gap:6px}
+.due-chip{min-height:40px;padding:0 14px;border-radius:99px;background:var(--surf2);border:1px solid var(--border);color:var(--text2);font:500 0.875rem 'Inter',sans-serif;cursor:pointer}
+.due-chip.on{background:var(--text);color:var(--bg);border-color:var(--text);font-weight:700}
+.due-cal{background:var(--surf);border:1px solid var(--border);border-radius:12px;padding:6px 8px 8px}
+.cal-h{display:flex;justify-content:space-between;align-items:center;color:var(--text)}
+.cal-h b{font:700 0.9375rem 'DM Sans',sans-serif}
+.cal-nav{width:44px;height:44px;border:0;background:none;color:var(--text2);font-size:1.5rem;cursor:pointer;border-radius:10px}
+.cal-nav:disabled{opacity:.3;cursor:default}
+.cal-g{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;text-align:center}
+.cal-w{font-size:0.75rem;color:var(--text3);font-weight:600;padding:4px 0}
+.cal-d{height:40px;border:0;border-radius:10px;background:none;color:var(--text);font:500 0.9375rem 'Inter',sans-serif;cursor:pointer}
+.cal-d:disabled{color:var(--dim);cursor:default}
+.cal-d.td{color:var(--pink);font-weight:700}
+.cal-d.sel{background:var(--pink);color:var(--bg);font-weight:700}
+button.pg-add:focus-visible,.seg button:focus-visible,.due-chip:focus-visible,.cal-d:focus-visible,.tool-row:focus-visible,.bnav-item:focus-visible,.un-check:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 </style>
 </head>
 <body>
 <div class="grid-bg"></div>
 
 <!-- SYNC STATUS BAR -->
-<div id="sync-bar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:400;padding:4px 16px;font-size:0.6875rem;font-family:'Share Tech Mono',monospace;text-align:center;transition:all 0.3s"></div>
+<div id="sync-bar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:400;padding:4px 16px;font-size:0.6875rem;font-family:'Inter',sans-serif;text-align:center;transition:all 0.3s"></div>
 
 <!-- SIGN-IN OVERLAY -->
 <div id="signin-overlay" style="display:none;position:fixed;inset:0;background:rgba(7,5,15,0.92);z-index:600;flex-direction:column;align-items:center;justify-content:center;gap:20px">
   <div style="font-family:'Rajdhani',sans-serif;font-size:2rem;font-weight:700;color:var(--purple);letter-spacing:4px">UNDERCURRENT</div>
-  <div style="font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace;text-align:center;max-width:280px;line-height:1.6">Sign in to sync your data across devices.<br>Your data stays private — only you can see it.</div>
+  <div style="font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif;text-align:center;max-width:280px;line-height:1.6">Sign in to sync your data across devices.<br>Your data stays private — only you can see it.</div>
   <button onclick="signInWithGoogle()" style="display:flex;align-items:center;gap:12px;background:#fff;color:#1a1a1a;border:none;border-radius:10px;padding:14px 24px;font-size:0.875rem;font-weight:600;cursor:pointer;font-family:'Exo 2',sans-serif">
     <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.18 1.48-4.97 2.31-8.16 2.31-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
     Continue with Google
   </button>
-  <button onclick="continueOffline()" style="background:none;border:none;color:var(--text3);font-size:0.75rem;font-family:'Share Tech Mono',monospace;cursor:pointer;text-decoration:underline">Use without account (local only)</button>
+  <button onclick="continueOffline()" style="background:none;border:none;color:var(--text3);font-size:0.75rem;font-family:'Inter',sans-serif;cursor:pointer;text-decoration:underline">Use without account (local only)</button>
 </div>
 <div class="scanlines"></div>
 
@@ -427,44 +493,27 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
 
   <!-- XP BAR -->
   <div style="flex-shrink:0;background:var(--bg3);border-bottom:1px solid var(--border);padding:6px 16px;display:flex;align-items:center;gap:12px">
-    <div style="font-size:0.75rem;color:var(--purple);font-family:'Share Tech Mono',monospace;white-space:nowrap;min-width:44px">LV <span id="xp-level">1</span></div>
+    <div style="font-size:0.75rem;color:var(--purple);font-family:'Inter',sans-serif;white-space:nowrap;min-width:44px">LV <span id="xp-level">1</span></div>
     <div style="flex:1;background:var(--surf3);border-radius:4px;height:7px;overflow:hidden">
       <div id="xp-bar-fill" style="height:100%;border-radius:4px;background:linear-gradient(90deg,var(--purple3),var(--purple));transition:width 0.5s cubic-bezier(0.4,0,0.2,1);width:0%"></div>
     </div>
-    <div style="font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace;white-space:nowrap"><span id="xp-current">0</span> / <span id="xp-next">100</span> XP</div>
+    <div style="font-size:0.6875rem;color:var(--text3);font-family:'Inter',sans-serif;white-space:nowrap"><span id="xp-current">0</span> / <span id="xp-next">100</span> XP</div>
   </div>
 
   <div class="body-wrap">
     <!-- SIDEBAR (desktop) -->
     <nav class="sidebar">
-      <div class="sidebar-section">// core</div>
-      <div class="sidebar-item active" id="snav-goals" onclick="showPage('goals',this)">
-        <span class="sidebar-icon">◆</span>Currents
-      </div>
-      <div class="sidebar-item" id="snav-habits" onclick="showPage('habits',this)">
-        <span class="sidebar-icon">◎</span>Habits
-      </div>
-      <div class="sidebar-item" id="snav-tasks" onclick="showPage('tasks',this)">
-        <span class="sidebar-icon">◻</span>Tasks
-      </div>
-      <div class="sidebar-item" id="snav-focus" onclick="showPage('focus',this)">
-        <span class="sidebar-icon">◷</span>Focus
-      </div>
-      <div class="sidebar-item" id="snav-energy" onclick="showPage('energy',this)">
-        <span class="sidebar-icon">⚡</span>Energy
-      </div>
-      <div class="sidebar-item" id="snav-posture" onclick="showPage('posture',this)">
-        <span class="sidebar-icon">🧍</span>Posture
-      </div>
-      <div class="sidebar-item" id="snav-review" onclick="showPage('review',this)">
-        <span class="sidebar-icon">📊</span>Review
-      </div>
-      <div class="sidebar-item" id="snav-magfest" onclick="showPage('magfest',this)">
-        <span class="sidebar-icon">🕹</span>MAGFest
-      </div>
+      <div class="sidebar-section">Undercurrent</div>
+      <div class="sidebar-item active" id="snav-today" onclick="showPage('today')"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Today</div>
+      <div class="sidebar-item" id="snav-plan" onclick="showPage('plan')"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>Plan</div>
+      <div class="sidebar-item" id="snav-focus" onclick="showPage('focus')"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M10 3h4"/></svg>Focus</div>
+      <div class="sidebar-item" id="snav-you" onclick="showPage('you')"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>You</div>
+      <div class="sidebar-section">Tools</div>
+      <div class="sidebar-item" id="snav-posture" onclick="showPage('posture')">Posture routines</div>
+      <div class="sidebar-item" id="snav-magfest" onclick="showPage('magfest')">MAGFest 2027</div>
       <div class="sidebar-bottom">
         <div class="sidebar-flux">
-          <div class="sidebar-flux-lbl">// vacation mode</div>
+          <div class="sidebar-flux-lbl">Vacation mode</div>
           <div style="margin-top:8px">
 
           </div>
@@ -476,44 +525,43 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
     <div class="content" id="content">
 
 
-    <!-- GOALS -->
-    <div id="vacation-banner" style="display:none;padding:12px 16px;background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.3);border-radius:10px;margin-bottom:14px;font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:#eab308;text-align:center">
+    <div id="vacation-banner" style="display:none;padding:12px 16px;background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.3);border-radius:10px;margin-bottom:14px;font-family:'Inter',sans-serif;font-size:0.75rem;color:#eab308;text-align:center">
       ⛺ <strong>Vacation Mode is ON</strong> — habits are paused and streaks are frozen. Turn off in Settings.
     </div>
-    <div class="page active" id="page-goals">
-
+    <div class="page active" id="page-today">
+      <div class="pg-head"><div><h1 class="pg-title">Today</h1><div class="pg-sub" id="today-sub"></div></div><button class="pg-add" onclick="openQuickTask({days:0})">+ Add</button></div>
       <div class="card card-accent">
-        <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('currents')">// currents
-          <div style="display:flex;align-items:center;gap:8px">
-            <button class="add-btn" onclick="event.stopPropagation();openModal('add-goal')">+ new</button>
-            <span class="section-chevron" id="chev-currents">▾</span>
+        <div class="card-title">How’s your energy?<div id="checkin-goal-dots" style="display:flex;gap:4px"></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-bottom:14px">
+          <div onclick="openCheckinModalWithLevel(0)" style="flex:1;padding:10px 6px;border-radius:10px;cursor:pointer;border:1px solid #ef444440;background:#ef444412;text-align:center;transition:all 0.15s" title="Depleted">
+            <div style="font-size:1.5rem">🔴</div>
+            <div style="font-size:0.5625rem;color:#ef4444;font-family:'Inter',sans-serif;margin-top:3px">Depleted</div>
+          </div>
+          <div onclick="openCheckinModalWithLevel(1)" style="flex:1;padding:10px 6px;border-radius:10px;cursor:pointer;border:1px solid #f9731640;background:#f9731612;text-align:center;transition:all 0.15s" title="Low">
+            <div style="font-size:1.5rem">🟠</div>
+            <div style="font-size:0.5625rem;color:#f97316;font-family:'Inter',sans-serif;margin-top:3px">Low</div>
+          </div>
+          <div onclick="openCheckinModalWithLevel(2)" style="flex:1;padding:10px 6px;border-radius:10px;cursor:pointer;border:1px solid #eab30840;background:#eab30812;text-align:center;transition:all 0.15s" title="Steady">
+            <div style="font-size:1.5rem">🟡</div>
+            <div style="font-size:0.5625rem;color:#eab308;font-family:'Inter',sans-serif;margin-top:3px">Steady</div>
+          </div>
+          <div onclick="openCheckinModalWithLevel(3)" style="flex:1;padding:10px 6px;border-radius:10px;cursor:pointer;border:1px solid #22c55e40;background:#22c55e12;text-align:center;transition:all 0.15s" title="Good">
+            <div style="font-size:1.5rem">🟢</div>
+            <div style="font-size:0.5625rem;color:#22c55e;font-family:'Inter',sans-serif;margin-top:3px">Good</div>
+          </div>
+          <div onclick="openCheckinModalWithLevel(4)" style="flex:1;padding:10px 6px;border-radius:10px;cursor:pointer;border:1px solid #a855f740;background:#a855f712;text-align:center;transition:all 0.15s" title="Peak">
+            <div style="font-size:1.5rem">⚡</div>
+            <div style="font-size:0.5625rem;color:#a855f7;font-family:'Inter',sans-serif;margin-top:3px">Peak</div>
           </div>
         </div>
-        <div id="section-currents">
-          <div id="goals-list"></div>
-          <div style="font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace;line-height:1.7;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">Currents are larger goals that your habits, tasks and focus time build towards. Completing habits and tasks can help progress your currents.<br>Example: Current = Lose 20 pounds. Habits = Morning Walk 5x a week.</div>
+        <div id="checkin-log" style="display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif;text-align:center;padding:16px">No check-ins yet today. Tap + Log Check-in.</div>
         </div>
       </div>
-    </div>
-
-    <!-- HABITS -->
-    <div class="page" id="page-habits">
-      <div class="streak-summary">
-        <div style="font-size:1.5rem">🔥</div>
-        <div style="flex:1">
-          <div id="all-habits-streak" style="font-family:'Rajdhani',sans-serif;font-size:1.25rem;font-weight:700;color:var(--purple)">0 day streak</div>
-          <div id="all-habits-streak-sub" style="font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace">All habits met · Start today.</div>
-        </div>
-        <div style="text-align:right">
-          <div id="week-completion-pct" style="font-size:0.9375rem;color:var(--purple);font-family:'Share Tech Mono',monospace;font-weight:600">—</div>
-          <div style="font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace">this week</div>
-        </div>
-      </div>
-
-      <div class="habits-grid">
-        <div class="card card-accent">
-          <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('habits')">// habits
-            <div style="display:flex;align-items:center;gap:8px">
+      <div class="card card-up" id="upnext-card"><div class="card-title">Up next <span class="ct-note" id="upnext-why"></span></div><div id="upnext"></div></div>
+      <div class="card card-accent" id="habits-card">
+          <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('habits')">Habits<div style="display:flex;align-items:center;gap:8px">
               <button class="add-btn" onclick="event.stopPropagation();openModal('add-habit')">+ new</button>
               <span class="section-chevron" id="chev-habits">▾</span>
             </div>
@@ -528,7 +576,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
             <div class="dtab" onclick="selDay(this,5)">Sat</div>
             <div class="dtab" onclick="selDay(this,6)">Sun</div>
           </div>
-          <div id="not-today-banner" style="display:none;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.25);border-radius:8px;margin-bottom:10px;font-size:0.6875rem;font-family:'Share Tech Mono',monospace;color:#eab308">
+          <div id="not-today-banner" style="display:none;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.25);border-radius:8px;margin-bottom:10px;font-size:0.6875rem;font-family:'Inter',sans-serif;color:#eab308">
             <span id="not-today-text">Viewing another day</span>
             <span onclick="_resetToToday()" style="cursor:pointer;color:var(--purple);text-decoration:underline">back to today</span>
           </div>
@@ -545,50 +593,40 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
           <div id="habit-list"></div>
           </div><!-- /section-habits -->
         </div>
-
-        <div class="card">
-          <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('weekly-avgs')">// weekly averages
-            <span class="section-chevron" id="chev-weekly-avgs" style="margin-left:auto">▾</span>
-          </div>
-          <div id="section-weekly-avgs"><div id="habit-avgs"></div></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('calendar')">
-          <span>// habit calendar · 30 days</span>
-          <div style="display:flex;gap:5px;align-items:center">
-            <span class="section-chevron" id="chev-calendar">▾</span>
-          </div>
-        </div>
-        <div id="section-calendar">
-          <div id="habit-calendar-grid" style="overflow-x:auto;-webkit-overflow-scrolling:touch"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TASKS -->
-    <div class="page" id="page-tasks">
-
-      <!-- DAILY TASKS (three most important) -->
       <div class="card card-accent" id="daily-card">
-        <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleDailyCollapse()">// current tasks
-          <div style="display:flex;align-items:center;gap:10px">
-            <span id="daily-count-lbl" style="font-size:0.625rem;color:var(--purple);font-family:'Share Tech Mono',monospace;font-weight:400"></span>
-            <span id="daily-reset-lbl" style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;font-weight:400">resets at midnight</span>
+        <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleDailyCollapse()">Current tasks<div style="display:flex;align-items:center;gap:10px">
+            <span id="daily-count-lbl" style="font-size:0.625rem;color:var(--purple);font-family:'Inter',sans-serif;font-weight:400"></span>
+            <span id="daily-reset-lbl" style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;font-weight:400">resets at midnight</span>
             <span id="daily-chevron" style="font-size:0.8125rem;color:var(--text3);transition:transform 0.2s;display:inline-block">▾</span>
           </div>
         </div>
         <div id="daily-body">
           <div id="daily-list"></div>
-          <div id="daily-empty" style="font-size:0.75rem;color:var(--text3);text-align:center;padding:18px 0;font-family:'Share Tech Mono',monospace;display:none">No current tasks selected.<br><span style="font-size:0.625rem">Tap 📌 on any task below to add it. Max 3.</span></div>
+          <div id="daily-empty" style="font-size:0.75rem;color:var(--text3);text-align:center;padding:18px 0;font-family:'Inter',sans-serif;display:none">No current tasks pinned.<br><span style="font-size:0.8125rem">Tap 📌 on a task in Due today or Plan to pin it here.</span></div>
         </div>
       </div>
-
-      <!-- ALL TASKS -->
-      <div class="card">
-        <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('all-tasks')">// all tasks
-          <div style="display:flex;align-items:center;gap:8px">
+      <div class="card" id="duetoday-card"><div class="card-title">Due today <span class="ct-note" id="duetoday-count"></span></div><div id="duetoday-list"></div></div>
+    </div>
+    <div class="page" id="page-plan">
+      <div class="pg-head"><div><h1 class="pg-title">Plan</h1><div class="pg-sub">Your Currents and everything ahead</div></div><button class="pg-add ghost" onclick="openModal('add-task')">+ Task</button></div>
+      <div class="seg" id="plan-seg" role="group" aria-label="Plan view"><button data-k="cur" onclick="planSeg('cur')">Currents</button><button data-k="tasks" onclick="planSeg('tasks')">Tasks</button><button data-k="habits" onclick="planSeg('habits')">Habits</button></div>
+      <div class="plan-panel" id="plan-cur"><div class="card card-accent">
+        <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('currents')">Currents<div style="display:flex;align-items:center;gap:8px">
+            <button class="add-btn" onclick="event.stopPropagation();openModal('add-goal')">+ new</button>
+            <span class="section-chevron" id="chev-currents">▾</span>
+          </div>
+        </div>
+        <div id="section-currents">
+          <div id="goals-list"></div>
+          <div style="font-size:0.6875rem;color:var(--text3);font-family:'Inter',sans-serif;line-height:1.7;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)">Currents are larger goals that your habits, tasks and focus time build towards. Completing habits and tasks can help progress your currents.<br>Example: Current = Lose 20 pounds. Habits = Morning Walk 5x a week.</div>
+        </div>
+      </div>
+        <div class="card"><div class="card-title">Tools</div>
+          <button class="tool-row" onclick="showPage('posture')"><span><b>Posture routines</b><small>Routines, your exercises, session history</small></span><span class="tool-go" aria-hidden="true">›</span></button>
+          <button class="tool-row" onclick="showPage('magfest')"><span><b>MAGFest 2027</b><small>Countdown, daily plan, booth prep, lifts</small></span><span class="tool-go" aria-hidden="true">›</span></button>
+        </div></div>
+      <div class="plan-panel" id="plan-tasks"><div class="card">
+        <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('all-tasks')">All tasks<div style="display:flex;align-items:center;gap:8px">
             <button class="add-btn" onclick="event.stopPropagation();openModal('add-task')">+ new</button>
             <span class="section-chevron" id="chev-all-tasks">▾</span>
           </div>
@@ -605,14 +643,45 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
         </div>
         <div id="task-list"></div>
         </div><!-- /section-all-tasks -->
+      </div></div>
+      <div class="plan-panel" id="plan-habits"><div class="streak-summary">
+        <div style="font-size:1.5rem">🔥</div>
+        <div style="flex:1">
+          <div id="all-habits-streak" style="font-family:'Rajdhani',sans-serif;font-size:1.25rem;font-weight:700;color:var(--purple)">0 day streak</div>
+          <div id="all-habits-streak-sub" style="font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif">All habits met · Start today.</div>
+        </div>
+        <div style="text-align:right">
+          <div id="week-completion-pct" style="font-size:0.9375rem;color:var(--purple);font-family:'Inter',sans-serif;font-weight:600">—</div>
+          <div style="font-size:0.6875rem;color:var(--text3);font-family:'Inter',sans-serif">this week</div>
+        </div>
       </div>
+        <div class="card">
+          <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('weekly-avgs')">Weekly averages<span class="section-chevron" id="chev-weekly-avgs" style="margin-left:auto">▾</span>
+          </div>
+          <div id="section-weekly-avgs"><div id="habit-avgs"></div></div>
+        </div>
+        <div class="card">
+        <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('calendar')">
+          <span>Habit calendar · last 30 days</span>
+          <div style="display:flex;gap:5px;align-items:center">
+            <span class="section-chevron" id="chev-calendar">▾</span>
+          </div>
+        </div>
+        <div id="section-calendar">
+          <div id="habit-calendar-grid" style="overflow-x:auto;-webkit-overflow-scrolling:touch"></div>
+        </div>
+      </div></div>
     </div>
+
+    
+
+    
 
     <!-- FOCUS -->
     <div class="page" id="page-focus">
       <div class="focus-grid">
         <div class="card card-accent">
-          <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('pomo-focus')">// pomodoro focus
+          <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('pomo-focus')">Pomodoro focus
             <div style="display:flex;align-items:center;gap:8px">
               <button class="add-btn" onclick="event.stopPropagation();openModal('add-focus')">+ new session</button>
               <span class="section-chevron" id="chev-pomo-focus">▾</span>
@@ -630,16 +699,16 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
                 <div class="pom-phase" id="pom-phase">focus</div>
               </div>
             </div>
-            <div style="font-size:0.8125rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:3px;text-align:center" id="pom-task-lbl">No session set — tap + New Session</div>
-            <div style="font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:8px" id="pom-goal-lbl">Link a goal to earn XP</div>
-            <div id="pom-session-counter" style="font-size:0.75rem;color:var(--purple);font-family:'Share Tech Mono',monospace;margin-bottom:14px;display:none">Session <span id="pom-session-num">0/1</span> · <span id="pom-total-time">0</span> min total</div>
+            <div style="font-size:0.8125rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:3px;text-align:center" id="pom-task-lbl">No session set — tap + New Session</div>
+            <div style="font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:8px" id="pom-goal-lbl">Link a goal to earn XP</div>
+            <div id="pom-session-counter" style="font-size:0.75rem;color:var(--purple);font-family:'Inter',sans-serif;margin-bottom:14px;display:none">Session <span id="pom-session-num">0/1</span> · <span id="pom-total-time">0</span> min total</div>
             <div style="display:flex;gap:10px" id="pom-main-btns">
               <button class="btn btn-p" id="pom-btn" onclick="togglePom()">Start</button>
               <button class="btn btn-g" id="pom-end-early-btn" onclick="endPomEarly()" style="display:none">⏹ End Early</button>
               <button class="btn btn-g" onclick="resetPom()">Reset</button>
             </div>
             <div id="pom-end-btns" style="display:none;flex-direction:column;align-items:center;gap:8px;width:100%">
-              <div style="font-size:0.8125rem;color:var(--teal);font-family:'Share Tech Mono',monospace;margin-bottom:4px" id="pom-end-msg">Session complete</div>
+              <div style="font-size:0.8125rem;color:var(--teal);font-family:'Inter',sans-serif;margin-bottom:4px" id="pom-end-msg">Session complete</div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
                 <button class="btn btn-p" id="pom-start-break-btn" onclick="startBreak()">⏸ Start Break</button>
                 <button class="btn btn-g" id="pom-skip-break-btn" onclick="skipBreakContinue()">▶ Skip Break</button>
@@ -649,105 +718,71 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
           </div>
         </div>
         <div class="card">
-          <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('session-log')">// session log · today
+          <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('session-log')">Session log · today
             <span class="section-chevron" id="chev-session-log" style="margin-left:auto">▾</span>
           </div>
           <div id="section-session-log"><div id="focus-log">
-            <div style="font-size:0.8125rem;color:var(--text3);text-align:center;padding:16px;font-family:'Share Tech Mono',monospace">No sessions yet today</div>
+            <div style="font-size:0.8125rem;color:var(--text3);text-align:center;padding:16px;font-family:'Inter',sans-serif">No sessions yet today</div>
           </div></div><!-- /section-session-log -->
         </div>
       </div>
     </div>
 
-    <!-- ENERGY -->
-    <div class="page" id="page-energy">
-      <div class="card card-accent">
-        <div class="card-title">// energy check-ins · today
-          <div id="checkin-goal-dots" style="display:flex;gap:4px"></div>
-        </div>
-        <div style="display:flex;gap:8px;margin-bottom:14px">
-          <div onclick="openCheckinModalWithLevel(0)" style="flex:1;padding:10px 6px;border-radius:10px;cursor:pointer;border:1px solid #ef444440;background:#ef444412;text-align:center;transition:all 0.15s" title="Depleted">
-            <div style="font-size:1.5rem">🔴</div>
-            <div style="font-size:0.5625rem;color:#ef4444;font-family:'Share Tech Mono',monospace;margin-top:3px">Depleted</div>
-          </div>
-          <div onclick="openCheckinModalWithLevel(1)" style="flex:1;padding:10px 6px;border-radius:10px;cursor:pointer;border:1px solid #f9731640;background:#f9731612;text-align:center;transition:all 0.15s" title="Low">
-            <div style="font-size:1.5rem">🟠</div>
-            <div style="font-size:0.5625rem;color:#f97316;font-family:'Share Tech Mono',monospace;margin-top:3px">Low</div>
-          </div>
-          <div onclick="openCheckinModalWithLevel(2)" style="flex:1;padding:10px 6px;border-radius:10px;cursor:pointer;border:1px solid #eab30840;background:#eab30812;text-align:center;transition:all 0.15s" title="Steady">
-            <div style="font-size:1.5rem">🟡</div>
-            <div style="font-size:0.5625rem;color:#eab308;font-family:'Share Tech Mono',monospace;margin-top:3px">Steady</div>
-          </div>
-          <div onclick="openCheckinModalWithLevel(3)" style="flex:1;padding:10px 6px;border-radius:10px;cursor:pointer;border:1px solid #22c55e40;background:#22c55e12;text-align:center;transition:all 0.15s" title="Good">
-            <div style="font-size:1.5rem">🟢</div>
-            <div style="font-size:0.5625rem;color:#22c55e;font-family:'Share Tech Mono',monospace;margin-top:3px">Good</div>
-          </div>
-          <div onclick="openCheckinModalWithLevel(4)" style="flex:1;padding:10px 6px;border-radius:10px;cursor:pointer;border:1px solid #a855f740;background:#a855f712;text-align:center;transition:all 0.15s" title="Peak">
-            <div style="font-size:1.5rem">⚡</div>
-            <div style="font-size:0.5625rem;color:#a855f7;font-family:'Share Tech Mono',monospace;margin-top:3px">Peak</div>
-          </div>
-        </div>
-        <div id="checkin-log" style="display:flex;flex-direction:column;gap:10px">
-          <div style="font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace;text-align:center;padding:16px">No check-ins yet today. Tap + Log Check-in.</div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-title">// all check-ins · newest first</div>
-        <div id="checkin-history"></div>
-      </div>
-    </div>
+    
 
     <!-- MAGFEST -->
     <div class="page" id="page-magfest">
+      <div class="pg-head"><div><button class="pg-back" onclick="showPage('plan')">‹ Plan</button><h1 class="pg-title">MAGFest 2027</h1></div></div>
       <div class="card card-accent">
-        <div class="card-title">// magfest 2027 · jan 7–10</div>
+        <div class="card-title">Magfest 2027 · jan 7–10</div>
         <div id="mf-countdown"></div>
       </div>
       <div class="card">
-        <div class="card-title">// today</div>
+        <div class="card-title">Today</div>
         <div id="mf-today" style="display:flex;flex-direction:column;gap:6px"></div>
         <div id="mf-week" style="margin-top:14px"></div>
       </div>
       <div class="card">
-        <div class="card-title">// milestones</div>
+        <div class="card-title">Milestones</div>
         <div id="mf-fit" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
       <div class="card">
-        <div class="card-title">// booth prep</div>
+        <div class="card-title">Booth prep</div>
         <div id="mf-prep" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
       <div class="card">
-        <div class="card-title">// gym sessions</div>
+        <div class="card-title">Gym sessions</div>
         <div id="mf-lifts" style="display:flex;flex-direction:column;gap:12px"></div>
-        <div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-top:12px;line-height:1.6">Last 2 reps hard but clean. When every set feels easy, add a little weight.</div>
+        <div style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-top:12px;line-height:1.6">Last 2 reps hard but clean. When every set feels easy, add a little weight.</div>
       </div>
     </div>
 
     <!-- POSTURE -->
     <div class="page" id="page-posture">
+      <div class="pg-head"><div><button class="pg-back" onclick="showPage('plan')">‹ Plan</button><h1 class="pg-title">Posture</h1></div></div>
       <div class="card card-accent">
-        <div class="card-title">// posture · thoracic kyphosis</div>
+        <div class="card-title">Posture · thoracic kyphosis</div>
         <div id="posture-stats" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px"></div>
-        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:8px;letter-spacing:1px">ROUTINES</div>
+        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:8px;letter-spacing:1px">ROUTINES</div>
         <div id="routine-list" style="display:flex;flex-direction:column;gap:8px"></div>
         <div style="font-size:0.625rem;color:var(--text3);line-height:1.6;margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">
           Evidence-based corrective exercises. Consistency beats intensity — most studies show measurable change at 6–8 weeks with 3+ sessions per week. Not a substitute for assessment by a physiotherapist.
         </div>
       </div>
       <div class="card">
-        <div class="card-title">// my exercises
+        <div class="card-title">My exercises
           <button class="add-btn" onclick="openCustomExercise()">+ New Exercise</button>
         </div>
         <div id="custom-ex-list" style="display:flex;flex-direction:column;gap:6px"></div>
       </div>
       <div class="card">
-        <div class="card-title">// build a routine
+        <div class="card-title">Build a routine
           <button class="add-btn" onclick="openRoutineBuilder()">+ New Routine</button>
         </div>
         <div style="font-size:0.6875rem;color:var(--text3);line-height:1.5">Mix built-in and your own exercises into a custom routine. Saved routines appear in the list above.</div>
       </div>
       <div class="card">
-        <div class="card-title">// session history</div>
+        <div class="card-title">Session history</div>
         <div id="posture-history"></div>
       </div>
     </div>
@@ -810,11 +845,15 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
       </div>
     </div>
 
-    <!-- REVIEW -->
-    <div class="page" id="page-review">
+    <div class="page" id="page-you">
+      <div class="pg-head"><div><h1 class="pg-title">You</h1><div class="pg-sub" id="you-sub"></div></div><button class="pg-add ghost" onclick="openModal('settings')">Settings</button></div>
       <div class="card card-accent">
-        <div class="card-title">// review</div>
+        <div class="card-title">Review</div>
         <div id="review-content"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">Energy check-ins</div>
+        <div id="checkin-history"></div>
       </div>
     </div>
 
@@ -825,7 +864,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
     <div class="modal-overlay" id="modal-checkin">
       <div class="modal">
         <div class="modal-title">Log Energy Check-in
-          <span id="checkin-modal-time" style="font-size:0.75rem;color:var(--purple);font-family:'Share Tech Mono',monospace;margin-left:8px"></span>
+          <span id="checkin-modal-time" style="font-size:0.75rem;color:var(--purple);font-family:'Inter',sans-serif;margin-left:8px"></span>
           <button class="modal-close" onclick="closeModal('checkin')">✕</button>
         </div>
         <div class="modal-section">How are you feeling right now?</div>
@@ -845,7 +884,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-shrink:0">
           <div>
             <div id="px-routine-name" style="font-family:'Rajdhani',sans-serif;font-size:1.125rem;font-weight:700;color:var(--purple)"></div>
-            <div id="px-progress-lbl" style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace"></div>
+            <div id="px-progress-lbl" style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif"></div>
           </div>
           <button onclick="exitPostureSession()" style="background:none;border:none;color:var(--text3);font-size:1.25rem;cursor:pointer">✕</button>
         </div>
@@ -863,7 +902,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
     <div id="yesterday-overlay" style="display:none;position:fixed;inset:0;background:rgba(7,5,15,0.88);z-index:600;align-items:center;justify-content:center">
       <div style="background:var(--bg2);border:1px solid var(--border2);border-radius:16px;padding:20px;max-width:380px;width:90%;max-height:80vh;overflow-y:auto;margin:16px">
         <div style="font-family:'Rajdhani',sans-serif;font-size:1.25rem;font-weight:700;color:var(--purple);margin-bottom:4px">Did you complete these yesterday?</div>
-        <div style="font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:16px" id="yesterday-date-lbl"></div>
+        <div style="font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:16px" id="yesterday-date-lbl"></div>
         <div id="yesterday-habit-list" style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px"></div>
         <div style="display:flex;gap:10px">
           <button onclick="submitYesterday()" style="flex:1;padding:12px;background:var(--purple2);border:none;border-radius:10px;color:#fff;font-size:0.875rem;font-family:'Exo 2',sans-serif;font-weight:600;cursor:pointer">Save</button>
@@ -872,28 +911,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
       </div>
     </div>
 
-  <div class="bnav">
-    <div class="bnav-dots" id="bnav-dots">
-      <div class="bnav-dot active" onclick="_bnavGoPage(0)"></div>
-      <div class="bnav-dot" onclick="_bnavGoPage(1)"></div>
-    </div>
-    <div class="bnav-track" id="bnav-track">
-      <div class="bnav-page">
-        <div class="bnav-item active" id="bnav-goals" onclick="showPage('goals',this)"><div class="bnav-icon">◆</div><div class="bnav-label">Currents</div></div>
-        <div class="bnav-item" id="bnav-habits" onclick="showPage('habits',this)"><div class="bnav-icon">◎</div><div class="bnav-label">Habits</div></div>
-        <div class="bnav-item" id="bnav-tasks" onclick="showPage('tasks',this)"><div class="bnav-icon">◻</div><div class="bnav-label">Tasks</div></div>
-        <div class="bnav-item" id="bnav-focus" onclick="showPage('focus',this)"><div class="bnav-icon">◷</div><div class="bnav-label">Focus</div></div>
-        <div class="bnav-item" id="bnav-energy" onclick="showPage('energy',this)"><div class="bnav-icon">⚡</div><div class="bnav-label">Energy</div></div>
-      </div>
-      <div class="bnav-page">
-        <div class="bnav-item" id="bnav-posture" onclick="showPage('posture',this)"><div class="bnav-icon">🧍</div><div class="bnav-label">Posture</div></div>
-        <div class="bnav-item" id="bnav-review" onclick="showPage('review',this)"><div class="bnav-icon">📊</div><div class="bnav-label">Review</div></div>
-        <div class="bnav-item" id="bnav-magfest" onclick="showPage('magfest',this)"><div class="bnav-icon">🕹</div><div class="bnav-label">MAGFest</div></div>
-        <div class="bnav-item" style="visibility:hidden;pointer-events:none"><div class="bnav-icon">·</div><div class="bnav-label"> </div></div>
-        <div class="bnav-item" style="visibility:hidden;pointer-events:none"><div class="bnav-icon">·</div><div class="bnav-label"> </div></div>
-      </div>
-    </div>
-  </div>
+  <div class="bnav"><nav class="bnav-track" id="bnav-track" aria-label="Main"><div class="bnav-page"><button class="bnav-item active" id="bnav-today" onclick="showPage('today')"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span class="bnav-label">Today</span></button><button class="bnav-item" id="bnav-plan" onclick="showPage('plan')"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg><span class="bnav-label">Plan</span></button><button class="bnav-item" id="bnav-focus" onclick="showPage('focus')"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 2M10 3h4"/></svg><span class="bnav-label">Focus</span></button><button class="bnav-item" id="bnav-you" onclick="showPage('you')"><svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="bnav-label">You</span></button></div></nav></div>
 </div>
 
 <!-- XP POPUP -->
@@ -902,7 +920,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
 <div class="levelup-popup" id="levelup-popup">
   <div style="font-family:'Rajdhani',sans-serif;font-size:0.9375rem;letter-spacing:3px;color:var(--amber);text-transform:uppercase;margin-bottom:4px">Level Up!</div>
   <div style="font-family:'Rajdhani',sans-serif;font-size:3.25rem;font-weight:700;color:var(--purple);text-shadow:0 0 30px rgba(157,127,245,0.8);line-height:1" id="levelup-num"></div>
-  <div style="font-size:0.8125rem;color:var(--text2);font-family:'Share Tech Mono',monospace;margin-top:4px">keep going</div>
+  <div style="font-size:0.8125rem;color:var(--text2);font-family:'Inter',sans-serif;margin-top:4px">keep going</div>
 </div>
 
 <!-- ADD / EDIT GOAL -->
@@ -911,23 +929,23 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
     <div class="modal-title"><span id="goal-modal-title">New Current</span><button class="modal-close" onclick="closeModal('add-goal')">✕</button></div>
     <div class="modal-section">Goal Name</div>
     <input class="field-input" id="goal-name-input" placeholder="e.g. Lose 20 pounds, Lose Weight…">
-    <div id="goal-name-err" style="display:none;font-size:0.6875rem;color:var(--red);font-family:'Share Tech Mono',monospace;margin-top:4px">⚠ Name is required</div>
+    <div id="goal-name-err" style="display:none;font-size:0.6875rem;color:var(--red);font-family:'Inter',sans-serif;margin-top:4px">⚠ Name is required</div>
     <div class="modal-section">What are you measuring?</div>
     <input class="field-input" id="goal-measure-label" placeholder="Metric label (e.g. Weight, Applications Sent)" style="margin-bottom:8px">
     <div class="field-row">
       <div style="flex:1">
-        <div style="font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-bottom:4px">CURRENT VALUE</div>
+        <div style="font-size:0.6875rem;color:var(--text3);font-family:'Inter',sans-serif;letter-spacing:1px;margin-bottom:4px">CURRENT VALUE</div>
         <input class="field-input" id="goal-measure-current" placeholder="e.g. 225" type="number">
       </div>
       <div style="flex:1">
-        <div style="font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-bottom:4px">TARGET VALUE</div>
+        <div style="font-size:0.6875rem;color:var(--text3);font-family:'Inter',sans-serif;letter-spacing:1px;margin-bottom:4px">TARGET VALUE</div>
         <input class="field-input" id="goal-measure-target" placeholder="e.g. 185" type="number">
       </div>
     </div>
     <div class="modal-section">Linked Habits</div>
     <div style="font-size:0.75rem;color:var(--text3);margin-bottom:8px">Completing these habits pushes progress toward this goal.</div>
     <div id="goal-habit-picker" style="display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:var(--surf);border:1px solid var(--border);border-radius:8px;min-height:44px">
-      <div style="font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace" id="goal-habit-empty-msg">Add habits first, then link them here.</div>
+      <div style="font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif" id="goal-habit-empty-msg">Add habits first, then link them here.</div>
     </div>
     <div class="modal-section">Category</div>
     <div class="opt-row" id="goal-category-opts">
@@ -956,7 +974,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
     <div class="modal-title"><span id="habit-modal-title">New Habit</span><button class="modal-close" onclick="closeModal('add-habit')">✕</button></div>
     <div class="modal-section">Habit Name</div>
     <input class="field-input" id="habit-name-input" placeholder="e.g. Morning Workout, 10k Steps…">
-    <div id="habit-name-err" style="display:none;font-size:0.6875rem;color:var(--red);font-family:'Share Tech Mono',monospace;margin-top:4px">⚠ Habit name is required</div>
+    <div id="habit-name-err" style="display:none;font-size:0.6875rem;color:var(--red);font-family:'Inter',sans-serif;margin-top:4px">⚠ Habit name is required</div>
     <div class="modal-section">Current <span style="color:var(--text3);font-size:0.6875rem">(completing this feeds its XP)</span></div>
     <div class="opt-row" id="habit-current-opts" style="flex-wrap:wrap;gap:6px"></div>
     <div class="modal-section">Difficulty</div>
@@ -1006,8 +1024,8 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
       <button class="modal-save" onclick="closeModal('reset-all')" style="background:var(--surf2);box-shadow:none;border:1px solid var(--border);color:var(--text2)">Cancel</button>
     </div>
     <div id="reset-step2" style="display:none">
-      <div style="font-size:0.8125rem;color:var(--text2);line-height:1.6;margin-bottom:10px"><strong style="color:#ef4444">Warning 2 of 2.</strong> This cannot be undone. Type <strong style="font-family:'Share Tech Mono',monospace;color:#ef4444">RESET</strong> to confirm.</div>
-      <input class="field-input" id="reset-confirm-input" autocomplete="off" autocapitalize="characters" placeholder="RESET" oninput="_resetCheckInput()" style="font-family:'Share Tech Mono',monospace;letter-spacing:2px;text-align:center">
+      <div style="font-size:0.8125rem;color:var(--text2);line-height:1.6;margin-bottom:10px"><strong style="color:#ef4444">Warning 2 of 2.</strong> This cannot be undone. Type <strong style="font-family:'Inter',sans-serif;color:#ef4444">RESET</strong> to confirm.</div>
+      <input class="field-input" id="reset-confirm-input" autocomplete="off" autocapitalize="characters" placeholder="RESET" oninput="_resetCheckInput()" style="font-family:'Inter',sans-serif;letter-spacing:2px;text-align:center">
       <button class="modal-save" id="reset-final-btn" disabled onclick="_doResetAll()" style="background:#ef4444;box-shadow:none;opacity:0.35">Delete everything</button>
       <button class="modal-save" onclick="closeModal('reset-all')" style="background:var(--surf2);box-shadow:none;border:1px solid var(--border);color:var(--text2)">Cancel</button>
     </div>
@@ -1023,16 +1041,13 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
       <input class="field-input" id="qt-name" placeholder="What needs doing?" style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();saveQuickTask();}">
       <button class="opt-btn" id="voice-btn" onclick="startVoiceTask()" title="Dictate" style="padding:0 12px;flex-shrink:0">🎙</button>
     </div>
-    <div id="qt-heard" style="display:none;font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-top:5px"></div>
+    <div id="qt-heard" style="display:none;font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-top:5px"></div>
     <div id="qt-hint" style="display:none;font-size:0.6875rem;color:var(--text2);margin-top:6px;padding:7px 10px;background:color-mix(in srgb,var(--purple) 10%,transparent);border:1px solid color-mix(in srgb,var(--purple) 30%,transparent);border-radius:8px;line-height:1.5"></div>
     <div class="modal-section">Current</div>
     <div class="opt-row" id="qt-current-opts" style="flex-wrap:wrap;gap:6px"></div>
-    <div class="modal-section">Due Date <span style="color:var(--text3);font-size:0.6875rem">(optional)</span></div>
-    <div style="display:flex;gap:6px">
-      <input class="field-input" id="qt-due" type="date" style="flex:1">
-      <button class="opt-btn" onclick="document.getElementById('qt-due').value=''" style="flex-shrink:0">Clear</button>
-    </div>
-    <div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-top:10px">Saved as Medium priority. Edit it later for notes and more.</div>
+    <div class="modal-section">Due <span style="color:var(--text3);font-size:0.6875rem">(optional)</span></div>
+    <input class="field-input" id="qt-due" type="date">
+    <div style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-top:10px">Saved as Medium priority. Edit it later for notes and more.</div>
     <button class="modal-save" onclick="saveQuickTask()">Add Task</button>
   </div>
 </div>
@@ -1043,7 +1058,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
     <div class="modal-title"><span id="task-modal-title">New Task</span><button class="modal-close" onclick="closeModal('add-task')">✕</button></div>
     <div class="modal-section">Task Name</div>
     <input class="field-input" id="task-name-input" placeholder="e.g. Revamp resume, Schedule gym…">
-    <div id="task-name-err" style="display:none;font-size:0.6875rem;color:var(--red);font-family:'Share Tech Mono',monospace;margin-top:4px">⚠ Task name is required</div>
+    <div id="task-name-err" style="display:none;font-size:0.6875rem;color:var(--red);font-family:'Inter',sans-serif;margin-top:4px">⚠ Task name is required</div>
     <div class="modal-section">Current <span style="color:var(--text3);font-size:0.6875rem">(completing this feeds its XP)</span></div>
     <div class="opt-row" id="task-current-opts" style="flex-wrap:wrap;gap:6px"></div>
     <div class="modal-section">Priority</div>
@@ -1053,7 +1068,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
       <div class="opt-btn" onclick="toggleOpt(this,'task-priority')">Low</div>
       <div class="opt-btn" onclick="toggleOpt(this,'task-priority')">Optional</div>
     </div>
-    <div class="modal-section">Due Date</div>
+    <div class="modal-section">Due</div>
     <input class="field-input" id="task-due-input" type="date">
     <div class="modal-section">Notes <span style="color:var(--text3);font-size:0.6875rem">(optional)</span></div>
     <textarea class="field-input" id="task-notes-input" placeholder="Links, context, things to check out later…" style="min-height:70px;resize:vertical;font-family:inherit;line-height:1.5"></textarea>
@@ -1109,7 +1124,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
       <div class="opt-btn" onclick="toggleOpt(this,'focus-break');updateSessionPreview()">None</div>
     </div>
 
-    <div id="focus-plan-preview" style="margin-top:12px;padding:10px 12px;background:var(--surf);border:1px solid var(--border);border-radius:8px;font-size:0.75rem;color:var(--purple);font-family:'Share Tech Mono',monospace;line-height:1.8"></div>
+    <div id="focus-plan-preview" style="margin-top:12px;padding:10px 12px;background:var(--surf);border:1px solid var(--border);border-radius:8px;font-size:0.75rem;color:var(--purple);font-family:'Inter',sans-serif;line-height:1.8"></div>
 
     <div class="modal-section">Difficulty</div>
     <div class="opt-row">
@@ -1213,7 +1228,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
       <button class="modal-save" style="margin-top:0;flex:1;padding:10px;background:var(--surf2);box-shadow:none;border:1px solid var(--border)" onclick="document.getElementById('import-file').click()">⬆ Import Data</button>
     </div>
     <input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
-    <div id="import-status" style="font-size:0.75rem;color:var(--teal);font-family:'Share Tech Mono',monospace;margin-top:6px;min-height:16px"></div>
+    <div id="import-status" style="font-size:0.75rem;color:var(--teal);font-family:'Inter',sans-serif;margin-top:6px;min-height:16px"></div>
 
     <div class="modal-section" style="color:var(--red)">Danger Zone</div>
     <div style="font-size:0.75rem;color:var(--text3);margin-bottom:8px">Delete all your data and start from scratch, on every device.</div>
@@ -1332,7 +1347,7 @@ function showToast(msg) {
   if (!t) {
     t = document.createElement('div');
     t.id = 'toast';
-    t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--surf2);border:1px solid var(--border2);color:var(--text);font-family:\'Share Tech Mono\',monospace;font-size:0.6875rem;padding:10px 18px;border-radius:8px;z-index:600;opacity:0;transition:opacity 0.2s;pointer-events:none;white-space:nowrap';
+    t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:var(--surf2);border:1px solid var(--border2);color:var(--text);font-family:\'Inter\',sans-serif;font-size:0.6875rem;padding:10px 18px;border-radius:8px;z-index:600;opacity:0;transition:opacity 0.2s;pointer-events:none;white-space:nowrap';
     document.body.appendChild(t);
   }
   t.textContent = msg; t.style.opacity = '1';
@@ -1435,6 +1450,7 @@ function openQuickTask(prefill){
   const p = prefill || {};
   document.getElementById('qt-name').value = p.text || '';
   document.getElementById('qt-due').value = (p.days!==undefined && p.days!==null) ? _isoInDays(p.days) : '';
+  _qtDueTouched = false; _dueReset('qt-due');
   const heard=document.getElementById('qt-heard');
   if (p.heard){ heard.style.display='block'; heard.style.color='var(--text3)'; heard.textContent='heard: "'+p.heard+'"'; } else heard.style.display='none';
   const hint=document.getElementById('qt-hint');
@@ -1453,8 +1469,8 @@ function saveQuickTask(){
     _qtParsed=true;
     const p=_parseVoiceTask(raw);
     const found=[];
-    if(p.days!==null && !document.getElementById('qt-due').value){
-      document.getElementById('qt-due').value=_isoInDays(p.days);
+    if(p.days!==null && !_qtDueTouched){
+      document.getElementById('qt-due').value=_isoInDays(p.days); _dueReset('qt-due');
       found.push('due '+(p.days===0?'today':p.days===1?'tomorrow':'in '+p.days+' days'));
     }
     const sel=_pickerSel('qt-current-opts'), add=p.currents.filter(n=>!sel.includes(n));
@@ -1614,27 +1630,163 @@ function _bnavUpdateDots() {
     d.classList.toggle('active', i === page));
 }
 
-// Which nav page each section lives on
-const _BNAV_PAGES = { goals:0, habits:0, tasks:0, focus:0, energy:0, posture:1, review:1, magfest:1 };
+// Layout A: Today / Plan / Focus / You. Old page names still work.
+const _PAGE_ALIAS = { goals:['plan','cur'], tasks:['plan','tasks'], habits:['today'], energy:['today'], review:['you'] };
+const _NAV_OF = { posture:'plan', magfest:'plan' };
+let _planSegCur = (()=>{ try { return localStorage.getItem('uc-plan-seg') || 'cur'; } catch(e) { return 'cur'; } })();
 
 function showPage(id) {
+  let sub = null;
+  const al = _PAGE_ALIAS[id];
+  if (al) { id = al[0]; sub = al[1] || null; }
+  const pg = document.getElementById('page-'+id);
+  if (!pg) return;
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.querySelectorAll('.bnav-item').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.bnav-item').forEach(b=>{ b.classList.remove('active'); b.removeAttribute('aria-current'); });
   document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));
-  document.getElementById('page-'+id).classList.add('active');
-  const bn = document.getElementById('bnav-'+id);
-  if (bn) bn.classList.add('active');
-  const sn = document.getElementById('snav-'+id);
+  pg.classList.add('active');
+  const navId = _NAV_OF[id] || id;
+  const bn = document.getElementById('bnav-'+navId);
+  if (bn) { bn.classList.add('active'); bn.setAttribute('aria-current','page'); }
+  const sn = document.getElementById('snav-'+id) || document.getElementById('snav-'+navId);
   if (sn) sn.classList.add('active');
   document.getElementById('content').scrollTop = 0;
-  if (id === 'review') buildReview();
+  if (id === 'today') { _resetToToday(); renderToday(); }
+  if (id === 'plan') planSeg(sub || _planSegCur);
+  if (id === 'you') { buildReview(); renderCheckinHistory(); renderYou(); }
   if (id === 'posture') renderPosture();
   if (id === 'magfest') renderMagfest();
-  if (id === 'energy') renderCheckinHistory();
-  if (id === 'habits') _resetToToday();
-  // Pull the correct nav page into view
-  if (_BNAV_PAGES[id] !== undefined) _bnavGoPage(_BNAV_PAGES[id]);
 }
+
+function planSeg(k) {
+  if (!document.getElementById('plan-'+k)) k = 'cur';
+  _planSegCur = k;
+  try { localStorage.setItem('uc-plan-seg', k); } catch(e) {}
+  document.querySelectorAll('.plan-panel').forEach(p=>p.classList.toggle('on', p.id === 'plan-'+k));
+  document.querySelectorAll('#plan-seg button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.k === k)));
+}
+
+
+// ── LAYOUT A: TODAY / YOU ────────────────────────────────
+const _escA = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function _todayDow() { return (new Date().getDay() + 6) % 7; }
+function _dueTodayTasks() {
+  return tasks.filter(t => !t.done && t.daysUntilDue !== null && t.daysUntilDue !== undefined && t.daysUntilDue <= 0)
+              .sort((a,b) => a.daysUntilDue - b.daysUntilDue);
+}
+function _curDotHTML(item) {
+  const cs = _itemCurrents(item);
+  if (!cs.length) return '';
+  return `<span class="un-cur">${_currentBadges(item)}</span>`;
+}
+function renderToday() {
+  const sub = document.getElementById('today-sub');
+  if (!sub) return;
+  const dow = _todayDow();
+  const hs = habits.filter(h => (h.days||[]).includes(dow));
+  const dueT = _dueTodayTasks();
+  const pinned = [...dailyTaskIds].map(id => tasks.find(t => t.id === id)).filter(Boolean);
+  const pinnedOpen = pinned.filter(t => !t.done);
+  const done = hs.filter(h => h.done).length + pinned.filter(t => t.done).length;
+  const total = hs.length + pinned.length + dueT.filter(t => !dailyTaskIds.has(t.id)).length;
+  const dateTxt = new Date().toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
+  sub.textContent = total ? `${dateTxt} · ${done} of ${total} done` : dateTxt;
+
+  // Due today (tasks not already pinned to Current tasks)
+  const list = dueT.filter(t => !dailyTaskIds.has(t.id));
+  const dl = document.getElementById('duetoday-list');
+  document.getElementById('duetoday-count').textContent = list.length ? `${list.length} open` : '';
+  dl.innerHTML = list.length ? list.map(t => taskRowHTML(t)).join('')
+    : '<div class="empty-a">Nothing due today. Plan holds everything else.</div>';
+
+  // Up next: pick by latest energy check-in today
+  const todays = energyCheckins.filter(c => c.date === _todayStr()).sort((a,b) => (a.time||0) - (b.time||0));
+  const lv = todays.length ? todays[todays.length-1].level : 2;
+  const eff = { Easy:1, Medium:2, Hard:3 };
+  const peff = { high:3, med:2, low:1, optional:1 };
+  const pool = [
+    ...(vacation ? [] : hs.filter(h => !h.done).map(h => ({ k:'h', x:h, e: eff[h.diff] || 2, name: h.name }))),
+    ...[...pinnedOpen, ...list].map(t => ({ k:'t', x:t, e: peff[t.priority] || 2, name: t.text })),
+  ];
+  const why = document.getElementById('upnext-why'), un = document.getElementById('upnext');
+  const card = document.getElementById('upnext-card');
+  if (!pool.length) {
+    why.textContent = '';
+    un.innerHTML = `<div class="empty-a">${hs.length || pinned.length ? 'Everything for today is done.' : 'Add habits or pin tasks and your next step shows here.'}</div>`;
+    return;
+  }
+  let p;
+  if (lv <= 1) p = pool.reduce((a,b) => b.e < a.e ? b : a);
+  else if (lv >= 3) p = pool.reduce((a,b) => b.e > a.e ? b : a);
+  else p = pool.find(o => o.e === 2) || pool[0];
+  const lvName = (ENERGY_LEVELS[lv] && ENERGY_LEVELS[lv].name) || 'Steady';
+  why.textContent = !todays.length ? 'check in to tailor this' : lv <= 1 ? `${lvName}: a quick win` : lv >= 3 ? `${lvName}: the big one` : `${lvName}: a medium lift`;
+  const meta = p.k === 'h'
+    ? `${p.x.diff || 'Medium'} habit${p.x.streak ? ` · ${p.x.streak}-day streak` : ''}`
+    : (p.x.daysUntilDue < 0 ? `${Math.abs(p.x.daysUntilDue)}d overdue` : p.x.daysUntilDue === 0 ? 'Due today' : 'Current task');
+  const act = p.k === 'h' ? `toggleHabit(${p.x.id},this)` : `toggleTask(${p.x.id},this)`;
+  un.innerHTML = `<div class="un-row"><button class="un-check${p.k==='t'?' r':''}" onclick="${act}" aria-label="Done: ${_escA(p.name)}"></button><div class="un-body"><div class="un-name">${_escA(p.name)}</div><div class="un-meta">${meta}${_curDotHTML(p.x)}</div></div></div>`;
+}
+function renderYou() {
+  const sub = document.getElementById('you-sub');
+  if (!sub) return;
+  const lvl = document.getElementById('xp-level'), cur = document.getElementById('xp-current'), nx = document.getElementById('xp-next');
+  sub.textContent = `Level ${lvl ? lvl.textContent : ''} · ${cur ? cur.textContent : 0} / ${nx ? nx.textContent : 0} XP`;
+}
+
+// ── DUE PICKER: Today / Tomorrow / Someday / Custom ─────────
+const _dueState = {};
+function _due0() { const d = new Date(); d.setHours(0,0,0,0); return d; }
+function _dueOff(v) { return v ? Math.round((new Date(v + 'T00:00:00') - _due0()) / 864e5) : null; }
+function _dueReset(id) { _dueState[id] = {}; _dueRender(id); }
+function _dueRender(id) {
+  const inp = document.getElementById(id);
+  if (!inp) return;
+  let box = document.getElementById(id + '-pick');
+  if (!box) { box = document.createElement('div'); box.id = id + '-pick'; box.className = 'due-pick'; inp.insertAdjacentElement('afterend', box); }
+  inp.style.display = 'none';
+  const st = _dueState[id] || (_dueState[id] = {});
+  const v = inp.value, off = _dueOff(v);
+  const mode = st.custom ? 'c' : !v ? 'n' : off === 0 ? '0' : off === 1 ? '1' : 'c';
+  const lbl = mode === 'c' && v ? 'Custom: ' + new Date(v + 'T00:00:00').toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' }) : 'Custom';
+  const chip = (k, t) => `<button type="button" class="due-chip${mode === k ? ' on' : ''}" aria-pressed="${mode === k}" onclick="_dueSet('${id}','${k}')">${t}</button>`;
+  let html = `<div class="due-chips">${chip('0','Today')}${chip('1','Tomorrow')}${chip('n','Someday')}${chip('c', lbl)}</div>`;
+  if (st.open) {
+    const base = st.ym || (v && off >= 0 ? { y: +v.slice(0,4), m: +v.slice(5,7) - 1 } : { y: _due0().getFullYear(), m: _due0().getMonth() });
+    st.ym = base;
+    const first = new Date(base.y, base.m, 1), lead = (first.getDay() + 6) % 7, n = new Date(base.y, base.m + 1, 0).getDate();
+    const atNow = base.y === _due0().getFullYear() && base.m === _due0().getMonth();
+    let cells = '';
+    for (let i = 0; i < lead; i++) cells += '<span></span>';
+    for (let d = 1; d <= n; d++) {
+      const dt = new Date(base.y, base.m, d), key = _localDateStr(dt), o = Math.round((dt - _due0()) / 864e5);
+      cells += `<button type="button" class="cal-d${o === 0 ? ' td' : ''}${key === v ? ' sel' : ''}"${o < 0 ? ' disabled' : ''} aria-pressed="${key === v}" aria-label="${dt.toLocaleDateString('en-US', { weekday:'long', month:'long', day:'numeric' })}" onclick="_duePick('${id}','${key}')">${d}</button>`;
+    }
+    html += `<div class="due-cal"><div class="cal-h"><button type="button" class="cal-nav" aria-label="Previous month"${atNow ? ' disabled' : ''} onclick="_dueMonth('${id}',-1)">‹</button><b>${first.toLocaleDateString('en-US', { month:'long', year:'numeric' })}</b><button type="button" class="cal-nav" aria-label="Next month" onclick="_dueMonth('${id}',1)">›</button></div><div class="cal-g">${['M','T','W','T','F','S','S'].map(x => `<span class="cal-w" aria-hidden="true">${x}</span>`).join('')}${cells}</div></div>`;
+  }
+  box.innerHTML = html;
+}
+function _dueSet(id, k) {
+  const inp = document.getElementById(id), st = _dueState[id] || (_dueState[id] = {});
+  if (id === 'qt-due') _qtDueTouched = true;
+  if (k === 'c') { st.custom = true; st.open = true; }
+  else { st.custom = false; st.open = false; st.ym = null; inp.value = k === 'n' ? '' : _isoInDays(+k); }
+  _dueRender(id);
+}
+function _duePick(id, key) {
+  if (id === 'qt-due') _qtDueTouched = true;
+  document.getElementById(id).value = key;
+  const st = _dueState[id] || (_dueState[id] = {});
+  st.custom = true; st.open = true;
+  _dueRender(id);
+}
+function _dueMonth(id, d) {
+  const st = _dueState[id]; if (!st || !st.ym) return;
+  const m = new Date(st.ym.y, st.ym.m + d, 1);
+  st.ym = { y: m.getFullYear(), m: m.getMonth() };
+  _dueRender(id);
+}
+let _qtDueTouched = false;
 
 function _resetToToday() {
   selectedDay = (new Date().getDay() + 6) % 7;
@@ -1789,20 +1941,20 @@ function renderGoals() {
         <div class="goal-name">${g.name}</div>
         <div class="goal-xp">LV ${g.level} · ${g.xp} XP</div>
       </div>
-      <div style="display:flex;gap:12px;font-size:0.8125rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:8px">
+      <div style="display:flex;gap:12px;font-size:0.8125rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:8px">
         <span>Current: <span style="color:var(--text);font-weight:600">${g.measureCurrent}</span></span>
         <span>${isDecreasing ? '↓' : '↑'}</span>
         <span>Target: <span style="color:var(--teal);font-weight:600">${g.measureTarget}</span></span>
         <span style="color:var(--text3)">(${g.measureLabel})</span>
       </div>
-      <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:3px"><span>Progress · ${remaining}</span><span>${Math.round(mp*100)}%</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:3px"><span>Progress · ${remaining}</span><span>${Math.round(mp*100)}%</span></div>
       <div class="bar-bg" style="height:7px;margin-bottom:8px"><div class="bar-fill bt" style="width:${mp*100}%;height:7px"></div></div>
-      <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:3px"><span>XP</span><span>${g.xp} / ${g.xpNext}</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:3px"><span>XP</span><span>${g.xp} / ${g.xpNext}</span></div>
       <div class="bar-bg" style="height:4px;margin-bottom:10px"><div class="bar-fill bp" style="width:${xp*100}%;height:4px"></div></div>
       ${(_lh.length||_lt.length) ? `<div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px">${tagHtml}</div>` : ''}
       ${(g.subgoals||[]).length ? `
         <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
-          <div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:6px">SUBGOALS · ${(g.subgoals||[]).filter(s=>s.done).length}/${(g.subgoals||[]).length} complete</div>
+          <div style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:6px">SUBGOALS · ${(g.subgoals||[]).filter(s=>s.done).length}/${(g.subgoals||[]).length} complete</div>
           ${(g.subgoals||[]).map(sg=>`
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
               <div style="width:12px;height:12px;border-radius:3px;flex-shrink:0;background:${sg.done?'var(--purple2)':'var(--surf3)'};border:1px solid ${sg.done?'var(--purple2)':'var(--border2)'}"></div>
@@ -1813,7 +1965,7 @@ function renderGoals() {
             </div>`).join('')}
         </div>` : ''}
     </div>`;
-  }).join('') + `<div style="font-size:0.75rem;color:var(--text3);text-align:center;padding:8px;font-family:'Share Tech Mono',monospace">Tap a current to edit it</div>`;
+  }).join('') + `<div style="font-size:0.75rem;color:var(--text3);text-align:center;padding:8px;font-family:'Inter',sans-serif">Tap a current to edit it</div>`;
 }
 
 // ── HABITS ────────────────────────────────────────────────
@@ -1873,7 +2025,7 @@ function selDay(el,idx) {
   renderHabits();
 }
 function sortHabits(type,el) {
-  document.querySelectorAll('#page-habits .sort-chip').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('#habits-card .sort-chip').forEach(c=>c.classList.remove('active'));
   el.classList.add('active');
   habitSort = type;
   renderHabits();
@@ -1958,12 +2110,12 @@ function renderHabits() {
 
     const dayDots = DAY_LETTERS.map((ltr, i) => {
       const scheduled = (h.days||[]).includes(i);
-      return `<span style="font-size:0.5625rem;font-family:'Share Tech Mono',monospace;color:${scheduled?'var(--purple)':'var(--surf3)'};font-weight:${scheduled?'700':'400'}">${ltr}</span>`;
+      return `<span style="font-size:0.5625rem;font-family:'Inter',sans-serif;color:${scheduled?'var(--purple)':'var(--surf3)'};font-weight:${scheduled?'700':'400'}">${ltr}</span>`;
     }).join('');
 
     const rolloverBar = isViewingToday && h.miss==='rollover'&&h.rolloverDebt>0?`
       <div style="margin-top:6px">
-        <div style="display:flex;justify-content:space-between;font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:3px"><span>Rollover debt: ${h.rolloverDebt}d</span><span>Need ${h.rolloverDebt+1}× to clear</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.6875rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:3px"><span>Rollover debt: ${h.rolloverDebt}d</span><span>Need ${h.rolloverDebt+1}× to clear</span></div>
         <div style="background:var(--surf3);border-radius:3px;height:4px"><div style="width:0%;height:4px;border-radius:3px;background:linear-gradient(90deg,var(--amber),var(--pink))"></div></div>
       </div>`:'';
 
@@ -2004,13 +2156,13 @@ function renderHabits() {
       </div>
       <div style="font-size:1.25rem;color:var(--text3);cursor:pointer;padding:2px 0 0 6px;flex-shrink:0;pointer-events:all" onclick="openModal('add-habit',${h.id})">⋯</div>
     </div>`;
-  }).join('') || `<div style="font-size:0.8125rem;color:var(--text3);text-align:center;padding:16px;font-family:'Share Tech Mono',monospace">No habits added yet</div>`;
+  }).join('') || `<div style="font-size:0.8125rem;color:var(--text3);text-align:center;padding:16px;font-family:'Inter',sans-serif">No habits added yet</div>`;
 
   document.getElementById('habit-avgs').innerHTML = habits.map(h=>`
     <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px">
       <span style="font-size:0.8125rem;color:var(--text2);width:120px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${h.name}</span>
       <div class="bar-bg" style="flex:1;height:6px"><div class="bar-fill bp" style="width:${h.consistency*100}%;height:6px"></div></div>
-      <span style="font-size:0.75rem;color:var(--purple);font-family:'Share Tech Mono',monospace;width:32px;text-align:right">${Math.round(h.consistency*100)}%</span>
+      <span style="font-size:0.75rem;color:var(--purple);font-family:'Inter',sans-serif;width:32px;text-align:right">${Math.round(h.consistency*100)}%</span>
     </div>`).join('');
   // Wire drag after DOM update
   setTimeout(() => _initDrag(document.getElementById('habit-list'), 'habit'), 0);
@@ -2089,9 +2241,9 @@ function buildCalendar() {
     const dayNum  = d.date.getDate();
     const showMonth = (i === 0 || dayNum === 1);
     return `<div style="text-align:center;padding:2px 0;min-width:24px;border-bottom:1px solid var(--border);${isToday?'background:rgba(157,127,245,0.12);border-radius:6px 6px 0 0':''}">
-      ${showMonth?`<div style="font-size:0.375rem;color:var(--purple);font-family:'Share Tech Mono',monospace;white-space:nowrap">${MONTHS_SHORT[d.date.getMonth()]}</div>`:`<div style="font-size:0.375rem">&nbsp;</div>`}
-      <div style="font-size:0.5rem;color:${isToday?'var(--purple)':'var(--text3)'};font-family:'Share Tech Mono',monospace;font-weight:${isToday?'700':'400'}">${dayNum}</div>
-      <div style="font-size:0.375rem;color:var(--text3);font-family:'Share Tech Mono',monospace">${DAY_ABBR[d.dow]}</div>
+      ${showMonth?`<div style="font-size:0.375rem;color:var(--purple);font-family:'Inter',sans-serif;white-space:nowrap">${MONTHS_SHORT[d.date.getMonth()]}</div>`:`<div style="font-size:0.375rem">&nbsp;</div>`}
+      <div style="font-size:0.5rem;color:${isToday?'var(--purple)':'var(--text3)'};font-family:'Inter',sans-serif;font-weight:${isToday?'700':'400'}">${dayNum}</div>
+      <div style="font-size:0.375rem;color:var(--text3);font-family:'Inter',sans-serif">${DAY_ABBR[d.dow]}</div>
     </div>`;
   }).join('');
 
@@ -2116,12 +2268,12 @@ function buildCalendar() {
           bg = 'transparent'; symbol = '·'; textCol = 'var(--surf3)';
         }
       }
-      return `<div style="text-align:center;padding:4px 0;min-width:24px;font-size:0.625rem;color:${textCol};background:${bg};font-family:'Share Tech Mono',monospace;border-bottom:1px solid var(--border);${isToday?'background:rgba(157,127,245,0.06)':''}">${symbol}</div>`;
+      return `<div style="text-align:center;padding:4px 0;min-width:24px;font-size:0.625rem;color:${textCol};background:${bg};font-family:'Inter',sans-serif;border-bottom:1px solid var(--border);${isToday?'background:rgba(157,127,245,0.06)':''}">${symbol}</div>`;
     }).join('');
     bodyHtml += rowHtml;
   });
 
-  const legendHtml = `<div style="display:flex;gap:14px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:0.625rem;font-family:'Share Tech Mono',monospace;color:var(--text3)">
+  const legendHtml = `<div style="display:flex;gap:14px;margin-top:10px;padding-top:8px;border-top:1px solid var(--border);font-size:0.625rem;font-family:'Inter',sans-serif;color:var(--text3)">
     <span><span style="color:#22c55e">✓</span> done</span>
     <span><span style="color:#ef4444">✗</span> missed</span>
     <span><span style="color:var(--surf3)">—</span> not scheduled</span>
@@ -2228,6 +2380,7 @@ function prepTaskModal(id) {
   } else {
     document.getElementById('task-due-input').value = '';
   }
+  _dueReset('task-due-input');
   document.querySelectorAll('#modal-add-task .opt-btn').forEach(b=>{
     if (['High','Medium','Low','Optional'].includes(b.textContent)) {
       const map = {High:'high',Medium:'med',Low:'low',Optional:'optional'};
@@ -2275,7 +2428,7 @@ function saveTask() {
 }
 
 function sortTasks(type,el) {
-  document.querySelectorAll('#page-tasks .sort-chip').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('#plan-tasks .sort-chip').forEach(c=>c.classList.remove('active'));
   el.classList.add('active');
   taskSort = type;
   renderTasks(); renderDailyTasks();
@@ -2310,7 +2463,7 @@ function renderTasks() {
   };
   if (sortFn[taskSort]) { undone.sort(sortFn[taskSort]); done.sort(sortFn[taskSort]); }
 
-  const pLabels={high:'// high priority',med:'// medium priority',low:'// low priority',optional:'// optional'};
+  const pLabels={high:'High priority',med:'Medium priority',low:'Low priority',optional:'Optional'};
   const pCls={high:'ps-high',med:'ps-med',low:'ps-low',optional:'ps-low'};
 
   let html='';
@@ -2322,17 +2475,17 @@ function renderTasks() {
       html+=grp.map(t=>taskRowHTML(t)).join('');
     });
     if(done.length){
-      html+=`<div class="task-section-lbl" style="color:var(--text3)">// completed</div>`;
+      html+=`<div class="task-section-lbl" style="color:var(--text3)">Completed</div>`;
       html+=done.map(t=>taskRowHTML(t)).join('');
     }
   } else {
     html=undone.map(t=>taskRowHTML(t)).join('');
     if(done.length){
-      html+=`<div class="task-section-lbl" style="color:var(--text3);padding-top:14px">// completed</div>`;
+      html+=`<div class="task-section-lbl" style="color:var(--text3);padding-top:14px">Completed</div>`;
       html+=done.map(t=>taskRowHTML(t)).join('');
     }
   }
-  document.getElementById('task-list').innerHTML=html||`<div style="font-size:0.8125rem;color:var(--text3);text-align:center;padding:16px;font-family:'Share Tech Mono',monospace">No tasks yet</div>`;
+  document.getElementById('task-list').innerHTML=html||`<div style="font-size:0.8125rem;color:var(--text3);text-align:center;padding:16px;font-family:'Inter',sans-serif">No tasks yet</div>`;
   setTimeout(() => _initDrag(document.getElementById('task-list'), 'task'), 0);
 }
 
@@ -2910,7 +3063,7 @@ function _addSessionToLog(task, goal, mins) {
     <div style="width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 5px var(--teal);flex-shrink:0"></div>
     <div style="flex:1;min-width:0">
       <div style="font-size:0.875rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${task}</div>
-      <div style="font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace">${goal ? goal + ' · ' : ''}${mins}min · session ${pomSessionNum}/${pomPlanned}</div>
+      <div style="font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif">${goal ? goal + ' · ' : ''}${mins}min · session ${pomSessionNum}/${pomPlanned}</div>
     </div>
     <div style="font-size:0.875rem;color:var(--purple);font-family:'Rajdhani',sans-serif;font-weight:700;flex-shrink:0">+${xp} XP</div>`;
   log.appendChild(item);
@@ -2951,7 +3104,7 @@ function _renderCheckinFactorPicker(){
   // Normalise any legacy string entries
   const factors=energyFactors.map(f=>typeof f==='string'?{name:f,type:'neutral',allDay:false}:f);
   const tc={positive:'#22c55e',negative:'#ef4444',neutral:'#8888aa'};
-  el.innerHTML=factors.map(f=>{const sel=_pendingFactors.includes(f.name);const col=tc[f.type];const ad=f.allDay?' 📌':'';return`<div onclick="_toggleCheckinFactor('${f.name}')" style="padding:5px 11px;border-radius:16px;font-size:0.75rem;cursor:pointer;transition:all 0.15s;border:1px solid ${sel?col:'var(--border)'};background:${sel?col+'22':'var(--surf2)'};color:${sel?col:'var(--text3)'};font-family:'Share Tech Mono',monospace">${f.name}${ad}</div>`;}).join('');}
+  el.innerHTML=factors.map(f=>{const sel=_pendingFactors.includes(f.name);const col=tc[f.type];const ad=f.allDay?' 📌':'';return`<div onclick="_toggleCheckinFactor('${f.name}')" style="padding:5px 11px;border-radius:16px;font-size:0.75rem;cursor:pointer;transition:all 0.15s;border:1px solid ${sel?col:'var(--border)'};background:${sel?col+'22':'var(--surf2)'};color:${sel?col:'var(--text3)'};font-family:'Inter',sans-serif">${f.name}${ad}</div>`;}).join('');}
 function _toggleCheckinFactor(name){if(_pendingFactors.includes(name))_pendingFactors=_pendingFactors.filter(f=>f!==name);else _pendingFactors.push(name);_renderCheckinFactorPicker();}
 function saveCheckinNew(){
   if(_pendingLevel<0){showToast('Select an energy level first');return;}
@@ -2969,11 +3122,11 @@ function _awardEnergyCurrentXP(){const g=goals.find(g2=>g2.name==='Energy Level 
 function _checkinCardHTML(c,showDate){
   const tc={positive:'#22c55e',negative:'#ef4444',neutral:'#8888aa'};
   const lv=ENERGY_LEVELS[c.level]||ENERGY_LEVELS[2];
-  const chips=(c.factors||[]).map(f=>{const def=energyFactors.find(ef=>ef.name===f);const col=def?tc[def.type]:'var(--text3)';const ad=def&&def.allDay?' 📌':'';return`<span style="padding:2px 8px;border-radius:10px;font-size:0.625rem;color:${col};background:${col}18;border:1px solid ${col}40;font-family:'Share Tech Mono',monospace">${f}${ad}</span>`;}).join('');
+  const chips=(c.factors||[]).map(f=>{const def=energyFactors.find(ef=>ef.name===f);const col=def?tc[def.type]:'var(--text3)';const ad=def&&def.allDay?' 📌':'';return`<span style="padding:2px 8px;border-radius:10px;font-size:0.625rem;color:${col};background:${col}18;border:1px solid ${col}40;font-family:'Inter',sans-serif">${f}${ad}</span>`;}).join('');
   let dateStr='';
   if(showDate){const d=new Date(c.date+'T00:00:00');dateStr=` · ${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}`;}
   const notesHtml=c.notes?`<div style="font-size:0.6875rem;color:var(--text2);margin-top:6px;line-height:1.5;padding-left:8px;border-left:2px solid var(--border2);white-space:pre-wrap">${c.notes.replace(/</g,'&lt;')}</div>`:'';
-  return`<div style="padding:12px;background:var(--surf);border:1px solid ${lv.col}30;border-left:3px solid ${lv.col};border-radius:10px;margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span style="font-size:1.25rem">${lv.icon}</span><div style="flex:1"><div style="font-size:0.875rem;font-weight:600;color:${lv.col};font-family:'Rajdhani',sans-serif">${lv.name}</div><div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">${c.timeStr}${dateStr}</div></div></div><div style="font-size:0.6875rem;color:var(--text3);margin-bottom:${chips?'8px':'0'};line-height:1.5">${lv.desc}</div>${chips?`<div style="display:flex;flex-wrap:wrap;gap:4px">${chips}</div>`:''}${notesHtml}</div>`;
+  return`<div style="padding:12px;background:var(--surf);border:1px solid ${lv.col}30;border-left:3px solid ${lv.col};border-radius:10px;margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><span style="font-size:1.25rem">${lv.icon}</span><div style="flex:1"><div style="font-size:0.875rem;font-weight:600;color:${lv.col};font-family:'Rajdhani',sans-serif">${lv.name}</div><div style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif">${c.timeStr}${dateStr}</div></div></div><div style="font-size:0.6875rem;color:var(--text3);margin-bottom:${chips?'8px':'0'};line-height:1.5">${lv.desc}</div>${chips?`<div style="display:flex;flex-wrap:wrap;gap:4px">${chips}</div>`:''}${notesHtml}</div>`;
 }
 function renderCheckinLog(){
   const el=document.getElementById('checkin-log');if(!el)return;
@@ -2987,7 +3140,7 @@ function renderCheckinHistory(){
   const el=document.getElementById('checkin-history');if(!el)return;
   // All check-ins, newest first
   const all=[...energyCheckins].sort((a,b)=>(b.time||0)-(a.time||0));
-  if(!all.length){el.innerHTML='<div style="font-size:0.75rem;color:var(--text3);font-family:\'Share Tech Mono\',monospace;text-align:center;padding:16px">No check-ins recorded yet.</div>';return;}
+  if(!all.length){el.innerHTML='<div style="font-size:0.75rem;color:var(--text3);font-family:\'Inter\',sans-serif;text-align:center;padding:16px">No check-ins recorded yet.</div>';return;}
   el.innerHTML=all.map(c=>_checkinCardHTML(c,true)).join('');
 }
 function toggleFactor(slot,factor){}
@@ -3093,14 +3246,14 @@ function _renderQuotesList() {
   const el = document.getElementById('quotes-list');
   if (!el) return;
   if (!quotes.length) {
-    el.innerHTML = `<div style="font-size:0.8125rem;color:var(--text3);font-family:'Share Tech Mono',monospace;text-align:center;padding:8px">No quotes yet</div>`;
+    el.innerHTML = `<div style="font-size:0.8125rem;color:var(--text3);font-family:'Inter',sans-serif;text-align:center;padding:8px">No quotes yet</div>`;
     return;
   }
   el.innerHTML = quotes.map((q, i) => `
     <div style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;background:var(--surf);border:1px solid var(--border);border-radius:7px">
       <div style="flex:1;min-width:0">
         <div style="font-size:0.75rem;color:var(--text2);font-style:italic;line-height:1.4;margin-bottom:3px">"${q.text.length > 70 ? q.text.slice(0,70) + '…' : q.text}"</div>
-        <div style="font-size:0.6875rem;font-family:'Share Tech Mono',monospace">
+        <div style="font-size:0.6875rem;font-family:'Inter',sans-serif">
           ${q.character ? `<span style="color:var(--purple)">${q.character}</span>` : ''}
           ${q.character && q.source ? `<span style="color:var(--dim)"> · </span>` : ''}
           ${q.source ? `<span style="color:var(--text3)">${q.source}</span>` : ''}
@@ -3269,7 +3422,7 @@ function _renderSettingsFactors() {
     const typeCol = typeof f === 'object' ? (f.type==='positive'?'#22c55e':f.type==='negative'?'#ef4444':'#8888aa') : 'var(--purple)';
     const adIcon = typeof f === 'object' && f.allDay ? ' 📌' : '';
     return `<div style="display:inline-flex;align-items:center;gap:4px;background:${typeCol}15;border:1px solid ${typeCol}40;border-radius:16px;padding:4px 8px 4px 10px;margin:2px">
-      <span style="font-size:0.75rem;color:${typeCol};font-family:'Share Tech Mono',monospace">${name}${adIcon}</span>
+      <span style="font-size:0.75rem;color:${typeCol};font-family:'Inter',sans-serif">${name}${adIcon}</span>
       <span onclick="removeFactor('${name}')" style="font-size:0.875rem;color:var(--text3);cursor:pointer;line-height:1;padding-left:2px" title="Remove">×</span>
     </div>`;
   }).join('');
@@ -3645,7 +3798,7 @@ function _renderHabitPicker() {
   habits.forEach(h => {
     const isSelected = h.name && _goalSelectedLinks.includes(h.name);
     const chip = document.createElement('div');
-    chip.style.cssText = `display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:16px;cursor:pointer;font-size:0.75rem;font-family:'Share Tech Mono',monospace;transition:all 0.15s;border:1px solid;`;
+    chip.style.cssText = `display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:16px;cursor:pointer;font-size:0.75rem;font-family:'Inter',sans-serif;transition:all 0.15s;border:1px solid;`;
     if (isSelected) {
       chip.style.background = 'rgba(157,127,245,0.15)';
       chip.style.borderColor = 'rgba(157,127,245,0.5)';
@@ -4125,6 +4278,14 @@ const _origSaveTask   = typeof saveTask   !== 'undefined' ? saveTask   : null;
 // Listen to all data-mutating functions via a MutationObserver proxy approach
 // Simpler: patch each save/toggle/delete to also call cloudSave()
 let _syncPatched = false;
+
+// Keep Today and You in step with every change
+['renderHabits','renderTasks','renderDailyTasks','renderCheckinLog','updateXPBar'].forEach(fn => {
+  const orig = window[fn];
+  if (typeof orig !== 'function') return;
+  window[fn] = function() { const r = orig.apply(this, arguments); try { renderToday(); if (document.getElementById('page-you').classList.contains('active')) renderYou(); } catch(e) {} return r; };
+});
+
 function _patchForSync() {
   if (_syncPatched) return; // only wrap once, even after sign-out / sign-in
   _syncPatched = true;
@@ -4252,34 +4413,34 @@ function buildReview() {
     const col = pct === null ? 'var(--surf3)' : pct >= 80 ? 'var(--purple2)' : pct >= 50 ? 'var(--purple3)' : 'var(--surf3)';
     const h = pct !== null ? Math.max(4, Math.round(pct * 0.4)) : 4;
     return `<div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex:1">
-      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">${pct !== null ? pct+'%' : '—'}</div>
+      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif">${pct !== null ? pct+'%' : '—'}</div>
       <div style="width:100%;height:40px;background:var(--surf3);border-radius:4px;display:flex;align-items:flex-end;overflow:hidden">
         <div style="width:100%;height:${h}px;background:${col};transition:height 0.3s"></div>
       </div>
-      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">${DAY_LBLS[i]}</div>
+      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif">${DAY_LBLS[i]}</div>
     </div>`;
   }).join('');
 
   el.innerHTML = `
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
       <div style="padding:12px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
-        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:4px;letter-spacing:1px">THIS WEEK</div>
+        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:4px;letter-spacing:1px">THIS WEEK</div>
         <div style="font-size:2rem;font-weight:700;color:var(--purple);font-family:'Rajdhani',sans-serif;line-height:1">${thisWeek.pct}%</div>
         <div style="font-size:0.6875rem;color:var(--text3);margin-top:3px">${thisWeek.totalDone}/${thisWeek.totalSched} habits</div>
       </div>
       <div style="padding:12px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
-        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:4px;letter-spacing:1px">LAST WEEK</div>
+        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:4px;letter-spacing:1px">LAST WEEK</div>
         <div style="font-size:2rem;font-weight:700;color:var(--text2);font-family:'Rajdhani',sans-serif;line-height:1">${lastWeek.pct}%</div>
         <div style="font-size:0.6875rem;color:var(--text3);margin-top:3px">${lastWeek.totalDone}/${lastWeek.totalSched} habits</div>
       </div>
     </div>
 
     <div style="margin-bottom:14px">
-      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:6px;letter-spacing:1px">THIS WEEK · DAY BY DAY</div>
+      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:6px;letter-spacing:1px">THIS WEEK · DAY BY DAY</div>
       <div style="display:flex;gap:4px">${dayBars(thisWeek)}</div>
     </div>
 
-    <div style="padding:10px 14px;background:${onPace?'rgba(45,212,191,0.08)':'rgba(240,90,90,0.08)'};border:1px solid ${onPace?'rgba(45,212,191,0.2)':'rgba(240,90,90,0.2)'};border-radius:8px;font-size:0.75rem;color:${onPace?'var(--teal)':'var(--red)'};font-family:'Share Tech Mono',monospace;margin-bottom:14px">
+    <div style="padding:10px 14px;background:${onPace?'rgba(45,212,191,0.08)':'rgba(240,90,90,0.08)'};border:1px solid ${onPace?'rgba(45,212,191,0.2)':'rgba(240,90,90,0.2)'};border-radius:8px;font-size:0.75rem;color:${onPace?'var(--teal)':'var(--red)'};font-family:'Inter',sans-serif;margin-bottom:14px">
       ${onPace
         ? `↑ On pace — ${diff > 0 ? diff+'% ahead of' : 'matching'} last week`
         : `↓ ${Math.abs(diff)}% behind last week's pace — keep going`}
@@ -4288,30 +4449,30 @@ function buildReview() {
     <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
       <div style="padding:10px;background:var(--surf);border:1px solid var(--border);border-radius:8px;text-align:center">
         <div style="font-size:1.25rem;font-weight:700;color:var(--amber);font-family:'Rajdhani',sans-serif">${habitCompletions['_overall']||0}</div>
-        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">day streak</div>
+        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif">day streak</div>
       </div>
       <div style="padding:10px;background:var(--surf);border:1px solid var(--border);border-radius:8px;text-align:center">
         <div style="font-size:1.25rem;font-weight:700;color:var(--purple);font-family:'Rajdhani',sans-serif">${totalXP}</div>
-        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">total XP</div>
+        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif">total XP</div>
       </div>
       <div style="padding:10px;background:var(--surf);border:1px solid var(--border);border-radius:8px;text-align:center">
         <div style="font-size:1.25rem;font-weight:700;color:var(--teal);font-family:'Rajdhani',sans-serif">${tasks.filter(t=>t.done).length}</div>
-        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">tasks done</div>
+        <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif">tasks done</div>
       </div>
     </div>
 
-    <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:6px;letter-spacing:1px">ENERGY · TODAY</div>
+    <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:6px;letter-spacing:1px">ENERGY · TODAY</div>
     <div style="display:flex;gap:6px;margin-bottom:14px">
       ${energyCheckins.filter(c=>c.date===_todayStr()).map(c=>{
         const lv=ENERGY_LEVELS[c.level]||ENERGY_LEVELS[2];
         return `<div style="flex:1;padding:8px;background:var(--surf);border:1px solid ${lv.col}30;border-radius:8px;text-align:center">
           <div style="font-size:1.125rem">${lv.icon}</div>
-          <div style="font-size:0.5625rem;color:${lv.col};font-family:'Share Tech Mono',monospace;margin-top:2px">${c.timeStr}</div>
+          <div style="font-size:0.5625rem;color:${lv.col};font-family:'Inter',sans-serif;margin-top:2px">${c.timeStr}</div>
         </div>`;
-      }).join('') || `<div style="font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace">No check-ins yet today</div>`}
+      }).join('') || `<div style="font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif">No check-ins yet today</div>`}
     </div>
 
-    ${goals.length ? `<div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:6px;letter-spacing:1px">CURRENTS · XP PROGRESS</div>
+    ${goals.length ? `<div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:6px;letter-spacing:1px">CURRENTS · XP PROGRESS</div>
     <div style="display:flex;flex-direction:column;gap:6px">
       ${goals.map(g=>{
         const pct=Math.round((g.xp||0)/(g.xpNext||1000)*100);
@@ -4320,7 +4481,7 @@ function buildReview() {
           <div style="width:80px;height:5px;background:var(--surf3);border-radius:3px;overflow:hidden;flex-shrink:0">
             <div style="height:100%;width:${pct}%;background:var(--purple2)"></div>
           </div>
-          <div style="font-size:0.625rem;color:var(--purple);font-family:'Share Tech Mono',monospace;flex-shrink:0">${pct}%</div>
+          <div style="font-size:0.625rem;color:var(--purple);font-family:'Inter',sans-serif;flex-shrink:0">${pct}%</div>
         </div>`;
       }).join('')}
     </div>` : ''}`;
@@ -4345,7 +4506,7 @@ function _initDrag(container, type) {
     // Auto-switch to manual sort so drag order is preserved
     if (type === 'habit' && habitSort !== 'manual') {
       habitSort = 'manual';
-      document.querySelectorAll('#page-habits .sort-chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('#habits-card .sort-chip').forEach(c => c.classList.remove('active'));
     }
     if (type === 'task') {
       taskSort = 'priority';
@@ -4412,7 +4573,7 @@ function _initDrag(container, type) {
     // Auto-switch to manual sort so drag order is preserved
     if (type === 'habit' && habitSort !== 'manual') {
       habitSort = 'manual';
-      document.querySelectorAll('#page-habits .sort-chip').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('#habits-card .sort-chip').forEach(c => c.classList.remove('active'));
     }
     e.preventDefault();
   }, {passive:false});
@@ -4599,13 +4760,13 @@ function renderPosture() {
   statsEl.innerHTML = `
     <div style="padding:10px;background:var(--surf);border:1px solid var(--border);border-radius:8px;text-align:center">
       <div style="font-size:1.25rem;font-weight:700;color:var(--purple);font-family:'Rajdhani',sans-serif">${thisWeek}</div>
-      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">this week</div></div>
+      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif">this week</div></div>
     <div style="padding:10px;background:var(--surf);border:1px solid var(--border);border-radius:8px;text-align:center">
       <div style="font-size:1.25rem;font-weight:700;color:var(--amber);font-family:'Rajdhani',sans-serif">${streak}</div>
-      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">day streak</div></div>
+      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif">day streak</div></div>
     <div style="padding:10px;background:var(--surf);border:1px solid var(--border);border-radius:8px;text-align:center">
       <div style="font-size:1.25rem;font-weight:700;color:var(--teal);font-family:'Rajdhani',sans-serif">${postureLog.length}</div>
-      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">total</div></div>`;
+      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif">total</div></div>`;
 
   document.getElementById('routine-list').innerHTML = _pxAllRoutines().map(r=>{
     const done = postureLog.some(s=>s.date===today && s.routineId===r.id);
@@ -4615,13 +4776,13 @@ function renderPosture() {
         <div style="min-width:0;flex:1;cursor:pointer" onclick="startPostureSession('${r.id}')">
           <div style="font-size:0.875rem;color:var(--text);font-weight:600;font-family:'Rajdhani',sans-serif;letter-spacing:0.3px">${r.name} ${done?'<span style="color:var(--teal);font-size:0.75rem">✓</span>':''}${r.custom?' <span style="color:var(--purple);font-size:0.5625rem">custom</span>':''}</div>
           <div style="font-size:0.6875rem;color:var(--text3);line-height:1.5;margin-top:3px">${r.desc}</div>
-          <div style="font-size:0.5625rem;color:var(--purple);font-family:'Share Tech Mono',monospace;margin-top:5px;opacity:0.8">${r.src}</div>
+          <div style="font-size:0.5625rem;color:var(--purple);font-family:'Inter',sans-serif;margin-top:5px;opacity:0.8">${r.src}</div>
         </div>
         <div style="text-align:right;flex-shrink:0">
-          <div style="font-size:0.75rem;color:var(--purple);font-family:'Share Tech Mono',monospace">${r.mins} min</div>
-          <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">${r.ex.length} moves</div>
-          <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">${totalSets} sets</div>
-          ${r.custom?`<div onclick="event.stopPropagation();openRoutineBuilder('${r.id}')" style="font-size:0.5625rem;color:var(--cyan);font-family:'Share Tech Mono',monospace;margin-top:3px;cursor:pointer">edit ✎</div>`:`<div style="font-size:0.5625rem;color:var(--amber);font-family:'Share Tech Mono',monospace;margin-top:3px">${r.freq}</div>`}
+          <div style="font-size:0.75rem;color:var(--purple);font-family:'Inter',sans-serif">${r.mins} min</div>
+          <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif">${r.ex.length} moves</div>
+          <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif">${totalSets} sets</div>
+          ${r.custom?`<div onclick="event.stopPropagation();openRoutineBuilder('${r.id}')" style="font-size:0.5625rem;color:var(--cyan);font-family:'Inter',sans-serif;margin-top:3px;cursor:pointer">edit ✎</div>`:`<div style="font-size:0.5625rem;color:var(--amber);font-family:'Inter',sans-serif;margin-top:3px">${r.freq}</div>`}
         </div>
       </div></div>`;
   }).join('');
@@ -4634,8 +4795,8 @@ function renderPosture() {
     const d=new Date(s.date+'T00:00:00');
     return `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border);font-size:0.75rem">
       <span style="color:var(--text2)">${s.routineName}</span>
-      <span style="color:var(--text3);font-family:'Share Tech Mono',monospace;font-size:0.6875rem">${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})} · ${s.setsDone||s.exercises} sets</span></div>`;
-  }).join('') : `<div style="font-size:0.75rem;color:var(--text3);text-align:center;padding:16px;font-family:'Share Tech Mono',monospace">No sessions logged yet</div>`;
+      <span style="color:var(--text3);font-family:'Inter',sans-serif;font-size:0.6875rem">${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})} · ${s.setsDone||s.exercises} sets</span></div>`;
+  }).join('') : `<div style="font-size:0.75rem;color:var(--text3);text-align:center;padding:16px;font-family:'Inter',sans-serif">No sessions logged yet</div>`;
 }
 
 function startPostureSession(rid) {
@@ -4676,15 +4837,15 @@ function _pxRenderStep() {
     <div style="display:flex;align-items:center;justify-content:center;gap:20px;margin-bottom:4px">
       <div style="text-align:center">
         <div style="font-family:'Rajdhani',sans-serif;font-size:1.75rem;font-weight:700;color:var(--text2);line-height:1">${_pxSet}<span style="font-size:1rem;color:var(--text3)">/${ex.sets}</span></div>
-        <div style="font-size:0.5rem;color:var(--text3);font-family:'Share Tech Mono',monospace">SET</div>
+        <div style="font-size:0.5rem;color:var(--text3);font-family:'Inter',sans-serif">SET</div>
       </div>
       <div style="width:1px;height:34px;background:var(--border)"></div>
       <div style="text-align:center">
         <div id="px-counter" style="font-family:'Rajdhani',sans-serif;font-size:2.75rem;font-weight:700;color:var(--purple);line-height:1">${ex.reps}</div>
-        <div style="font-size:0.5rem;color:var(--text3);font-family:'Share Tech Mono',monospace">${ex.type==='reps'?'REPS':ex.type==='hold'?'SECONDS':'BREATHS'}</div>
+        <div style="font-size:0.5rem;color:var(--text3);font-family:'Inter',sans-serif">${ex.type==='reps'?'REPS':ex.type==='hold'?'SECONDS':'BREATHS'}</div>
       </div>
     </div>
-    <div style="text-align:center;font-size:0.625rem;color:var(--amber);font-family:'Share Tech Mono',monospace;margin-bottom:14px">${ex.tempo}</div>
+    <div style="text-align:center;font-size:0.625rem;color:var(--amber);font-family:'Inter',sans-serif;margin-bottom:14px">${ex.tempo}</div>
     <div style="padding:12px 14px;background:var(--surf);border:1px solid var(--border);border-radius:10px;font-size:0.8125rem;color:var(--text2);line-height:1.65">${ex.cue}</div>`;
 
   const ctrl=document.getElementById('px-controls');
@@ -4706,7 +4867,7 @@ function _pxRenderRest(seconds) {
     (_pxIdx+1<_pxRoutine.ex.length ? _pxEx(_pxRoutine.ex[_pxIdx+1]).name : 'Finish');
   document.getElementById('px-body').innerHTML=`
     <div style="text-align:center;padding:26px 8px">
-      <div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;letter-spacing:2px;margin-bottom:10px">REST</div>
+      <div style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;letter-spacing:2px;margin-bottom:10px">REST</div>
       <div id="px-counter" style="font-family:'Rajdhani',sans-serif;font-size:4rem;font-weight:700;color:var(--teal);line-height:1">${seconds}</div>
       <div style="font-size:0.75rem;color:var(--text3);margin-top:12px">Up next</div>
       <div style="font-size:0.9375rem;color:var(--text2);font-family:'Rajdhani',sans-serif;font-weight:600">${nextLbl}</div>
@@ -4796,11 +4957,11 @@ function renderCustomExercises() {
     return `<div onclick="openCustomExercise('${k}')" style="padding:10px 12px;background:var(--surf);border:1px solid var(--border);border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px">
       <div style="min-width:0">
         <div style="font-size:0.8125rem;color:var(--text);font-weight:600">${ex.name}</div>
-        ${ex.focus?`<div style="font-size:0.625rem;color:var(--purple);font-family:'Share Tech Mono',monospace;margin-top:2px">${ex.focus}</div>`:''}
+        ${ex.focus?`<div style="font-size:0.625rem;color:var(--purple);font-family:'Inter',sans-serif;margin-top:2px">${ex.focus}</div>`:''}
       </div>
-      <div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;text-align:right;flex-shrink:0">${ex.sets} × ${unit}<br>${ex.rest}s rest</div>
+      <div style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;text-align:right;flex-shrink:0">${ex.sets} × ${unit}<br>${ex.rest}s rest</div>
     </div>`;
-  }).join('') : `<div style="font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace">No custom exercises yet.</div>`;
+  }).join('') : `<div style="font-size:0.75rem;color:var(--text3);font-family:'Inter',sans-serif">No custom exercises yet.</div>`;
 }
 
 function _cxTypeChange() {
@@ -4880,13 +5041,13 @@ function _renderBuilder() {
     const ex = _pxEx(k);
     if (!ex) return '';
     return `<div style="display:flex;align-items:center;gap:8px;padding:7px 10px;background:var(--surf);border:1px solid var(--border);border-radius:7px">
-      <span style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;flex-shrink:0">${i+1}</span>
+      <span style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;flex-shrink:0">${i+1}</span>
       <span style="flex:1;font-size:0.75rem;color:var(--text2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${ex.name}</span>
       <span onclick="_rbMove(${i},-1)" style="cursor:pointer;color:var(--text3);font-size:0.875rem;padding:0 2px">↑</span>
       <span onclick="_rbMove(${i},1)" style="cursor:pointer;color:var(--text3);font-size:0.875rem;padding:0 2px">↓</span>
       <span onclick="_rbRemove(${i})" style="cursor:pointer;color:#ef4444;font-size:0.875rem;padding:0 2px">×</span>
     </div>`;
-  }).join('') : `<div style="font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace">Nothing added yet — pick from below.</div>`;
+  }).join('') : `<div style="font-size:0.6875rem;color:var(--text3);font-family:'Inter',sans-serif">Nothing added yet — pick from below.</div>`;
 
   // Library — built-in grouped + custom
   const lib = document.getElementById('rb-library');
@@ -4897,15 +5058,15 @@ function _renderBuilder() {
     const unit = ex.type==='reps'?`${ex.sets}×${ex.reps}`:ex.type==='hold'?`${ex.sets}×${ex.reps}s`:`${ex.sets}×${ex.reps}br`;
     return `<div onclick="_rbAdd('${k}')" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;background:var(--surf2);border:1px solid var(--border);border-radius:6px;cursor:pointer">
       <span style="font-size:0.75rem;color:var(--text2);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${ex.name}${ex.star?' ★':''}${isCustom?' <span style="color:var(--purple);font-size:0.5625rem">custom</span>':''}</span>
-      <span style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;flex-shrink:0">${unit} · +</span>
+      <span style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;flex-shrink:0">${unit} · +</span>
     </div>`;
   };
   let html = '';
   if (customKeys.length) {
-    html += `<div style="font-size:0.5625rem;color:var(--purple);font-family:'Share Tech Mono',monospace;margin:4px 0 2px;letter-spacing:1px">MY EXERCISES</div>`;
+    html += `<div style="font-size:0.5625rem;color:var(--purple);font-family:'Inter',sans-serif;margin:4px 0 2px;letter-spacing:1px">MY EXERCISES</div>`;
     html += customKeys.map(k=>row(k,true)).join('');
   }
-  html += `<div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin:8px 0 2px;letter-spacing:1px">BUILT-IN</div>`;
+  html += `<div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;margin:8px 0 2px;letter-spacing:1px">BUILT-IN</div>`;
   html += builtInKeys.map(k=>row(k,false)).join('');
   lib.innerHTML = html;
 }
@@ -5071,8 +5232,8 @@ function _mfWeightSummary() {
   const chg = diff === 0 ? '±0' : (diff > 0 ? '+' : '−') + Math.abs(diff);
   const cell = (lbl, val) => `<div style="flex:1;text-align:center;padding:8px 4px;border:1px solid var(--border);border-radius:8px">
     <div style="font-family:'Rajdhani',sans-serif;font-size:1.125rem;font-weight:700;color:var(--text)">${val}</div>
-    <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;letter-spacing:1px">${lbl}</div></div>`;
-  return `<div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin:12px 0 6px">WEIGHT · LBS</div>
+    <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;letter-spacing:1px">${lbl}</div></div>`;
+  return `<div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;letter-spacing:1px;margin:12px 0 6px">WEIGHT · LBS</div>
     <div style="display:flex;gap:6px">${cell('START ' + _mfShort(dates[0]).toUpperCase(), start)}${cell('LATEST ' + _mfShort(dates[dates.length - 1]).toUpperCase(), latest)}${cell('CHANGE', chg)}</div>`;
 }
 
@@ -5081,9 +5242,9 @@ function _mfLiftsHTML(dow) {
   return order.map(k => {
     const L = MF_LIFTS[k], isToday = L.day === dow;
     return `<div>
-      <div style="font-size:0.625rem;font-family:'Share Tech Mono',monospace;letter-spacing:1px;color:${isToday ? 'var(--purple)' : 'var(--text3)'};margin-bottom:4px">${L.name.toUpperCase()} · ${L.day === 1 ? 'MONDAY' : 'THURSDAY'}${isToday ? ' · TODAY' : ''}</div>
+      <div style="font-size:0.625rem;font-family:'Inter',sans-serif;letter-spacing:1px;color:${isToday ? 'var(--purple)' : 'var(--text3)'};margin-bottom:4px">${L.name.toUpperCase()} · ${L.day === 1 ? 'MONDAY' : 'THURSDAY'}${isToday ? ' · TODAY' : ''}</div>
       ${L.ex.map(([n, s]) => `<div style="display:flex;justify-content:space-between;gap:10px;font-size:0.75rem;color:var(--text2);line-height:1.8">
-        <span>${n}</span><span style="color:var(--text3);font-family:'Share Tech Mono',monospace;font-size:0.6875rem;white-space:nowrap">${s}</span></div>`).join('')}
+        <span>${n}</span><span style="color:var(--text3);font-family:'Inter',sans-serif;font-size:0.6875rem;white-space:nowrap">${s}</span></div>`).join('')}
     </div>`;
   }).join('');
 }
@@ -5091,7 +5252,7 @@ function _mfLiftsHTML(dow) {
 function _mfChecklist(list, today) {
   const open = list.filter(p => !magfestPrep[p.id]).sort((a, b) => a.due.localeCompare(b.due));
   const done = list.filter(p => magfestPrep[p.id]).sort((a, b) => a.due.localeCompare(b.due));
-  return `<div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-bottom:2px">${done.length}/${list.length} DONE</div>` +
+  return `<div style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-bottom:2px">${done.length}/${list.length} DONE</div>` +
     open.map(p => {
       const late = p.due < today, soon = !late && _mfDaysBetween(today, p.due) <= 3;
       const sub = late ? `<span style="color:var(--red)">overdue · was due ${_mfShort(p.due)}</span>`
@@ -5111,7 +5272,7 @@ function _mfRow(checked, label, sub, onclick, tone) {
     <div style="width:20px;height:20px;flex:none;border-radius:5px;border:1.5px solid ${checked ? color : 'var(--text3)'};background:${checked ? color : 'transparent'};display:flex;align-items:center;justify-content:center;color:var(--bg);font-size:0.75rem">${checked ? '✓' : ''}</div>
     <div style="flex:1;min-width:0">
       <div style="font-size:0.8125rem;color:${checked ? 'var(--text3)' : 'var(--text)'};${checked ? 'text-decoration:line-through' : ''}">${label}</div>
-      ${sub ? `<div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-top:2px">${sub}</div>` : ''}
+      ${sub ? `<div style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-top:2px">${sub}</div>` : ''}
     </div>
   </div>`;
 }
@@ -5127,7 +5288,7 @@ function renderMagfest() {
     cd.innerHTML = `<div style="display:flex;align-items:baseline;gap:10px">
         <div style="font-family:'Rajdhani',sans-serif;font-size:2.25rem;font-weight:700;color:var(--purple);line-height:1">${days}</div>
         <div style="font-size:0.75rem;color:var(--text2)">day${days === 1 ? '' : 's'} to go</div></div>
-      <div style="font-size:0.6875rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-top:6px">${ph.wk >= 1 ? 'WEEK ' + ph.wk + ' · ' : ''}${ph.name.toUpperCase()} · ${ph.note}</div>`;
+      <div style="font-size:0.6875rem;color:var(--text3);font-family:'Inter',sans-serif;margin-top:6px">${ph.wk >= 1 ? 'WEEK ' + ph.wk + ' · ' : ''}${ph.name.toUpperCase()} · ${ph.note}</div>`;
   } else if (days >= -3) {
     cd.innerHTML = `<div style="font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;color:var(--amber)">It's MAGFest. Go get 'em.</div>`;
   } else {
@@ -5161,10 +5322,10 @@ function renderMagfest() {
     const bg = ds < MF_START ? 'var(--dim)' : pct >= 1 ? 'var(--purple)' : pct > 0 ? 'var(--purple3)' : 'var(--surf2)';
     strip.push(`<div style="flex:1;text-align:center">
       <div style="height:22px;border-radius:5px;background:${bg};border:1px solid var(--border)"></div>
-      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;margin-top:3px">${'SMTWTFS'[d.getDay()]}</div></div>`);
+      <div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;margin-top:3px">${'SMTWTFS'[d.getDay()]}</div></div>`);
   }
   document.getElementById('mf-week').innerHTML =
-    `<div style="font-size:0.5625rem;color:var(--text3);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-bottom:6px">LAST 7 DAYS</div>
+    `<div style="font-size:0.5625rem;color:var(--text3);font-family:'Inter',sans-serif;letter-spacing:1px;margin-bottom:6px">LAST 7 DAYS</div>
      <div style="display:flex;gap:4px">${strip.join('')}</div>` + _mfWeightSummary();
 
   // Milestones + booth prep: open items by due date, done at the bottom
@@ -5235,7 +5396,7 @@ function _checkYesterdayPopup() {
       <div style="width:22px;height:22px;border-radius:6px;border:2px solid var(--border2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:0.875rem;transition:all 0.15s" id="yhchk-${h.id}"></div>
       <div>
         <div style="font-size:0.875rem;color:var(--text)">${h.name}</div>
-        <div style="font-size:0.625rem;color:var(--text3);font-family:'Share Tech Mono',monospace">${h.diff}</div>
+        <div style="font-size:0.625rem;color:var(--text3);font-family:'Inter',sans-serif">${h.diff}</div>
       </div>
     </div>`).join('');
 
