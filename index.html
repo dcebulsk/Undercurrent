@@ -475,12 +475,6 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
     <!-- CONTENT -->
     <div class="content" id="content">
 
-    <!-- MANTRA BANNER -->
-    <div id="mantra-banner" style="display:none;padding:12px 14px;background:linear-gradient(135deg,rgba(124,95,230,0.08),rgba(240,109,176,0.06));border:1px solid rgba(157,127,245,0.2);border-radius:10px;margin-bottom:14px;align-items:center;gap:10px">
-      <div onclick="cycleMantra(-1)" style="flex-shrink:0;cursor:pointer;color:var(--text3);font-size:1.125rem;padding:4px 6px;user-select:none" title="Previous">‹</div>
-      <div id="mantra-text" style="flex:1;text-align:center;font-size:0.875rem;color:var(--text2);line-height:1.5;font-style:italic;min-width:0"></div>
-      <div onclick="cycleMantra(1)" style="flex-shrink:0;cursor:pointer;color:var(--text3);font-size:1.125rem;padding:4px 6px;user-select:none" title="Next">›</div>
-    </div>
 
     <!-- GOALS -->
     <div id="vacation-banner" style="display:none;padding:12px 16px;background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.3);border-radius:10px;margin-bottom:14px;font-family:'Share Tech Mono',monospace;font-size:0.75rem;color:#eab308;text-align:center">
@@ -1006,7 +1000,7 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
     <div class="modal-title"><span style="color:#ef4444" id="reset-title">Reset all data?</span><button class="modal-close" onclick="closeModal('reset-all')">✕</button></div>
     <div id="reset-step1">
       <div style="font-size:0.8125rem;color:var(--text2);line-height:1.6;margin-bottom:10px"><strong style="color:#ef4444">Warning 1 of 2.</strong> This permanently deletes everything on <strong>every device</strong> signed in to this account:</div>
-      <div style="font-size:0.75rem;color:var(--text3);line-height:1.8;padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px">Currents · habits and their history · tasks and subtasks · XP and level · energy check-ins · posture sessions and custom exercises · MAGFest logs, milestones and weights · mantras</div>
+      <div style="font-size:0.75rem;color:var(--text3);line-height:1.8;padding:10px 12px;border:1px solid var(--border);border-radius:8px;margin-bottom:10px">Currents · habits and their history · tasks and subtasks · XP and level · energy check-ins · posture sessions and custom exercises · MAGFest logs, milestones and weights</div>
       <div style="font-size:0.75rem;color:var(--text3);line-height:1.6;margin-bottom:4px">Your theme and text size stay. A full backup file downloads first, so you can restore it later with Import Data.</div>
       <button class="modal-save" onclick="_resetStep2()" style="background:#ef4444;box-shadow:none">Download backup and continue</button>
       <button class="modal-save" onclick="closeModal('reset-all')" style="background:var(--surf2);box-shadow:none;border:1px solid var(--border);color:var(--text2)">Cancel</button>
@@ -1152,13 +1146,6 @@ select.field-input{appearance:none;-webkit-appearance:none;background-image:url(
     <div style="font-size:0.75rem;color:var(--text3);margin-bottom:8px">How many tasks you can pin to Current Tasks at once.</div>
     <div class="opt-row" id="pin-limit-opts" style="flex-wrap:wrap;gap:6px"></div>
 
-    <div class="modal-section">Mantras &amp; Reminders</div>
-    <div style="font-size:0.75rem;color:var(--text3);margin-bottom:8px">Shown at the top of the app — a random one on load, tap ‹ › to cycle.</div>
-    <div id="settings-mantras" style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px"></div>
-    <div style="display:flex;gap:6px">
-      <input class="field-input" id="mantra-input" placeholder="e.g. Progress over perfection" style="flex:1" onkeydown="if(event.key==='Enter')addMantra()">
-      <button class="opt-btn active" onclick="addMantra()" style="white-space:nowrap">+ Add</button>
-    </div>
 
     <div class="modal-section">Energy Factors</div>
     <div style="font-size:0.75rem;color:var(--text3);margin-bottom:10px">Tap × to remove. These appear in your daily check-ins.</div>
@@ -1593,53 +1580,6 @@ function _parseVoiceTask(raw){
   return { text, days, currents };
 }
 
-let mantras = [];
-let _mantraIdx = 0;
-
-function renderMantraBanner() {
-  const banner = document.getElementById('mantra-banner');
-  if (!banner) return;
-  if (!mantras.length) { banner.style.display = 'none'; return; }
-  banner.style.display = 'flex';
-  if (_mantraIdx >= mantras.length) _mantraIdx = 0;
-  document.getElementById('mantra-text').textContent = mantras[_mantraIdx];
-}
-
-function cycleMantra(dir) {
-  if (!mantras.length) return;
-  _mantraIdx = (_mantraIdx + dir + mantras.length) % mantras.length;
-  renderMantraBanner();
-}
-
-function _renderSettingsMantras() {
-  const el = document.getElementById('settings-mantras');
-  if (!el) return;
-  el.innerHTML = mantras.length ? mantras.map((m, i) => `
-    <div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--surf);border:1px solid var(--border);border-radius:8px">
-      <div style="flex:1;font-size:0.8125rem;color:var(--text2);line-height:1.4">${m.replace(/</g,'&lt;')}</div>
-      <span onclick="removeMantra(${i})" style="cursor:pointer;color:var(--text3);font-size:1rem;flex-shrink:0" title="Remove">×</span>
-    </div>`).join('') : `<div style="font-size:0.75rem;color:var(--text3);font-family:'Share Tech Mono',monospace">No mantras yet. Add one below.</div>`;
-}
-
-function addMantra() {
-  const inp = document.getElementById('mantra-input');
-  if (!inp) return;
-  const val = inp.value.trim();
-  if (!val) return;
-  mantras.push(val);
-  inp.value = '';
-  _renderSettingsMantras();
-  _renderPinLimitOpts();
-  renderMantraBanner();
-  cloudSave();
-}
-
-function removeMantra(i) {
-  mantras.splice(i, 1);
-  _renderSettingsMantras();
-  renderMantraBanner();
-  cloudSave();
-}
 let _habitLabelFilter = 'all';
 let _taskLabelFilter  = 'all';
 
@@ -3308,7 +3248,6 @@ function prepSettingsModal() {
   if (importStatus) importStatus.textContent = '';
   _renderSettingsFactors();
   _renderSettingsLabels();
-  _renderSettingsMantras();
   // Update vacation button state
   _updateVacationUI();
   // Mark active size button
@@ -3445,7 +3384,7 @@ async function _doResetAll() {
   const btn = document.getElementById('reset-final-btn');
   btn.disabled = true; btn.textContent = 'Deleting…';
   // Wipe in-memory state (theme / text size stay)
-  goals = []; habits = []; tasks = []; quotes = []; mantras = [];
+  goals = []; habits = []; tasks = []; quotes = [];
   energyCheckins = []; postureLog = []; habitCompletions = {};
   magfestLog = {}; magfestPrep = { _mig_nov19: true }; magfestWeights = {};
   customExercises = {}; customRoutines = [];
@@ -3930,7 +3869,6 @@ function _mergeRemote(r) {
   Object.entries(r.magfestPrep || {}).forEach(([k, v]) => { if (v && !(k in magfestPrep)) magfestPrep[k] = v; });
   Object.entries(r.magfestWeights || {}).forEach(([k, v]) => { if (!(k in magfestWeights)) magfestWeights[k] = v; });
   Object.entries(r.habitCompletions || {}).forEach(([k, v]) => { habitCompletions[k] = Math.max(habitCompletions[k] || 0, v); });
-  (r.mantras || []).forEach(m => { if (!mantras.includes(m)) mantras.push(m); });
   Object.entries(r.customExercises || {}).forEach(([k, v]) => { if (!customExercises[k]) customExercises[k] = v; });
   (r.customRoutines || []).forEach(cr => { if (!customRoutines.some(x => x.id === cr.id)) customRoutines.push(cr); });
   // XP: other device's total + what this device earned since it last synced
@@ -3986,7 +3924,7 @@ function _doCloudSave() {
 function _collectState() {
   return {
     goals, habits, tasks, quotes,
-    labels, mantras, totalXP,
+    labels, totalXP,
     lastSeenLevel: _lastLevel,
     energyFactors, energyCheckins, checkinState,
     postureLog, customExercises, customRoutines, _nextCustomExId, _nextCustomRoutineId,
@@ -4025,7 +3963,6 @@ function _applyState(d) {
   tasks            = d.tasks            ?? [];
   quotes           = d.quotes           ?? [];
   labels           = Array.isArray(d.labels) ? d.labels : labels;
-  mantras          = Array.isArray(d.mantras) ? d.mantras : [];
   if (d.totalXP !== undefined) totalXP = d.totalXP;
   _xpRestored = !!d.xpRestoredV1;
   // Restore lastSeenLevel so level-up popup doesn't re-fire on other devices
@@ -4168,8 +4105,6 @@ function _rebuildAll() {
   renderCheckinHistory();
   renderPosture();
   renderMagfest();
-  if (mantras.length) _mantraIdx = Math.floor(Math.random()*mantras.length);
-  renderMantraBanner();
   _renderLabelFilterChips();
   _updateVacationUI();
   renderTrends(); updateXPBar();
@@ -5382,8 +5317,6 @@ recalcStreaks();
 renderCheckinLog();
 renderCheckinHistory();
 renderPosture();
-if (mantras.length) _mantraIdx = Math.floor(Math.random()*mantras.length);
-renderMantraBanner();
 _renderLabelFilterChips();
 updateXPBar();
 _lastLevel = _calcLevel(totalXP).level;
