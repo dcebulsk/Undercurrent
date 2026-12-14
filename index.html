@@ -457,6 +457,29 @@ body{font-family:'Inter',system-ui,sans-serif}
 .cal-d.td{color:var(--pink);font-weight:700}
 .cal-d.sel{background:var(--pink);color:var(--bg);font-weight:700}
 button.pg-add:focus-visible,.seg button:focus-visible,.due-chip:focus-visible,.cal-d:focus-visible,.tool-row:focus-visible,.bnav-item:focus-visible,.un-check:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* bulk select */
+.sel-btn{background:none}
+.bulk-able{cursor:pointer;border-radius:10px}
+.bulk-on .drag-handle{display:none}
+.bsel{flex:none;width:22px;height:22px;margin:2px 2px 0 4px;border-radius:7px;border:2px solid var(--text2);background:var(--bg);display:grid;place-items:center}
+.bulk-sel .bsel{background:var(--pink);border-color:var(--pink)}
+.bulk-sel .bsel::after{content:"";width:9px;height:5px;border:solid var(--bg);border-width:0 0 2.5px 2.5px;transform:translateY(-1px) rotate(-45deg)}
+.bulk-sel{background-color:color-mix(in srgb,var(--pink) 12%,transparent)!important;outline:1px solid color-mix(in srgb,var(--pink) 45%,transparent)}
+.bulk-able .hcheck,.bulk-able .tcheck,.bulk-able .star-btn{pointer-events:none;opacity:.35}
+#bulk-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));width:min(560px,calc(100% - 16px));z-index:450;background:var(--surf2);border:1px solid var(--pink);border-radius:16px;padding:10px 12px 12px;box-shadow:0 12px 40px rgba(0,0,0,.5);font-family:'Inter',sans-serif}
+#bulk-bar[hidden]{display:none}
+@media(min-width:768px){#bulk-bar{bottom:20px}}
+.bb-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;color:var(--text)}
+.bb-top b{font-size:0.9375rem}
+.bb-right{display:flex;gap:6px;align-items:center}
+.bb-link{background:none;border:0;color:var(--text2);font:600 0.875rem 'Inter',sans-serif;min-height:40px;padding:0 8px;cursor:pointer;text-decoration:underline}
+.bb-done{background:var(--text);color:var(--bg);border:0;border-radius:10px;min-height:40px;padding:0 14px;font:700 0.875rem 'Inter',sans-serif;cursor:pointer}
+.bb-acts{display:flex;flex-wrap:wrap;gap:6px}
+.bb-act{flex:1 1 auto;min-height:44px;padding:0 10px;border-radius:10px;border:1px solid var(--border);background:var(--surf3);color:var(--text);font:600 0.875rem 'Inter',sans-serif;cursor:pointer}
+.bb-act:disabled{opacity:.4;cursor:default}
+.bb-del{color:var(--pink)}
+.bulk-on .content{padding-bottom:180px}
 </style>
 </head>
 <body>
@@ -562,6 +585,7 @@ button.pg-add:focus-visible,.seg button:focus-visible,.due-chip:focus-visible,.c
       <div class="card card-up" id="upnext-card"><div class="card-title">Up next <span class="ct-note" id="upnext-why"></span></div><div id="upnext"></div></div>
       <div class="card card-accent" id="habits-card">
           <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('habits')">Habits<div style="display:flex;align-items:center;gap:8px">
+              <button class="add-btn sel-btn" onclick="event.stopPropagation();bulkStart('habit')">Select</button>
               <button class="add-btn" onclick="event.stopPropagation();openModal('add-habit')">+ new</button>
               <span class="section-chevron" id="chev-habits">▾</span>
             </div>
@@ -627,6 +651,7 @@ button.pg-add:focus-visible,.seg button:focus-visible,.due-chip:focus-visible,.c
         </div></div>
       <div class="plan-panel" id="plan-tasks"><div class="card">
         <div class="card-title" style="cursor:pointer;user-select:none" onclick="toggleSection('all-tasks')">All tasks<div style="display:flex;align-items:center;gap:8px">
+            <button class="add-btn sel-btn" onclick="event.stopPropagation();bulkStart('task')">Select</button>
             <button class="add-btn" onclick="event.stopPropagation();openModal('add-task')">+ new</button>
             <span class="section-chevron" id="chev-all-tasks">▾</span>
           </div>
@@ -969,6 +994,14 @@ button.pg-add:focus-visible,.seg button:focus-visible,.due-chip:focus-visible,.c
 </div>
 
 <!-- ADD / EDIT HABIT -->
+<div id="bulk-bar" role="region" aria-label="Bulk edit" hidden>
+  <div class="bb-top"><b id="bb-n">0 selected</b><div class="bb-right"><button class="bb-link" onclick="bulkAll()" id="bb-all">Select all</button><button class="bb-done" onclick="bulkEnd()">Done</button></div></div>
+  <div class="bb-acts" id="bb-acts"></div>
+</div>
+<div class="modal-overlay" id="modal-bulk">
+  <div class="modal"><div class="modal-title" id="bulk-title">Bulk edit</div><div id="bulk-body"></div>
+  <button class="btn btn-g" style="width:100%;margin-top:10px" onclick="closeModal('bulk')">Cancel</button></div>
+</div>
 <div class="modal-overlay" id="modal-add-habit">
   <div class="modal">
     <div class="modal-title"><span id="habit-modal-title">New Habit</span><button class="modal-close" onclick="closeModal('add-habit')">✕</button></div>
@@ -1458,7 +1491,7 @@ function openQuickTask(prefill){
   _qtParsed = !!p.heard;   // voice entries are already parsed
   _renderCurrentPicker('qt-current-opts', p.currents || []);
   if (!document.getElementById('modal-quick-task').classList.contains('open')) openModal('quick-task');
-  setTimeout(()=>{ const i=document.getElementById('qt-name'); i.focus(); i.setSelectionRange(i.value.length,i.value.length); },50);
+  _focusField('qt-name');
 }
 let _qtParsed=false;
 function saveQuickTask(){
@@ -1644,6 +1677,7 @@ function showPage(id) {
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   document.querySelectorAll('.bnav-item').forEach(b=>{ b.classList.remove('active'); b.removeAttribute('aria-current'); });
   document.querySelectorAll('.sidebar-item').forEach(s=>s.classList.remove('active'));
+  if (_bulk) bulkEnd();
   pg.classList.add('active');
   const navId = _NAV_OF[id] || id;
   const bn = document.getElementById('bnav-'+navId);
@@ -1732,6 +1766,162 @@ function renderYou() {
   if (!sub) return;
   const lvl = document.getElementById('xp-level'), cur = document.getElementById('xp-current'), nx = document.getElementById('xp-next');
   sub.textContent = `Level ${lvl ? lvl.textContent : ''} · ${cur ? cur.textContent : 0} / ${nx ? nx.textContent : 0} XP`;
+}
+
+
+// ── BULK SELECT / EDIT ───────────────────────────────────
+let _bulk = null;   // { type:'task'|'habit', ids:Set }
+function bulkStart(type) {
+  _bulk = { type, ids: new Set() };
+  document.body.classList.add('bulk-on');
+  _bulkPaint();
+}
+function bulkEnd() {
+  if (!_bulk) return;
+  _bulk = null;
+  document.body.classList.remove('bulk-on');
+  renderHabits(); renderTasks(); renderDailyTasks();
+  _bulkPaint();
+}
+function _bulkItems() {
+  if (!_bulk) return [];
+  const src = _bulk.type === 'task' ? tasks : habits;
+  return src.filter(x => _bulk.ids.has(x.id));
+}
+function _bulkVisibleIds() {
+  const sel = _bulk.type === 'task' ? '.task-row[data-type="task"]' : '.habit-row[data-type="habit"]';
+  return [...new Set([...document.querySelectorAll('.page.active ' + sel)].map(r => Number(r.dataset.id)))];
+}
+function bulkAll() {
+  if (!_bulk) return;
+  const vis = _bulkVisibleIds();
+  const allOn = vis.length && vis.every(id => _bulk.ids.has(id));
+  vis.forEach(id => allOn ? _bulk.ids.delete(id) : _bulk.ids.add(id));
+  _bulkPaint();
+}
+function _bulkPaint() {
+  document.querySelectorAll('.task-row[data-id],.habit-row[data-id]').forEach(r => {
+    const able = !!_bulk && r.dataset.type === _bulk.type;
+    r.classList.toggle('bulk-able', able);
+    const on = able && _bulk.ids.has(Number(r.dataset.id));
+    r.classList.toggle('bulk-sel', on);
+    let box = r.querySelector(':scope > .bsel');
+    if (able && !box) { box = document.createElement('span'); box.className = 'bsel'; box.setAttribute('aria-hidden', 'true'); r.prepend(box); }
+    if (!able && box) box.remove();
+    if (able) { r.setAttribute('draggable', 'false'); r.setAttribute('aria-selected', String(on)); } else r.removeAttribute('aria-selected');
+  });
+  const bar = document.getElementById('bulk-bar');
+  if (!bar) return;
+  if (!_bulk) { bar.hidden = true; return; }
+  bar.hidden = false;
+  const n = _bulk.ids.size, noun = _bulk.type + (n === 1 ? '' : 's');
+  document.getElementById('bb-n').textContent = n ? `${n} ${noun} selected` : `Tap ${_bulk.type}s to select`;
+  const vis = _bulkVisibleIds();
+  document.getElementById('bb-all').textContent = vis.length && vis.every(id => _bulk.ids.has(id)) ? 'Select none' : 'Select all';
+  const acts = _bulk.type === 'task'
+    ? [['done','Complete'],['due','Due'],['prio','Priority'],['cur','Current'],['del','Delete']]
+    : [['done','Complete'],['cur','Current'],['diff','Difficulty'],['days','Days'],['del','Delete']];
+  document.getElementById('bb-acts').innerHTML = acts.map(([k,t]) =>
+    `<button class="bb-act${k==='del'?' bb-del':''}" ${n?'':'disabled'} onclick="bulkAction('${k}')">${t}</button>`).join('');
+}
+// Taps on rows select instead of ticking/opening while bulk mode is on
+document.addEventListener('click', e => {
+  if (!_bulk) return;
+  const row = e.target.closest('.task-row[data-id],.habit-row[data-id]');
+  if (!row || row.dataset.type !== _bulk.type) return;
+  e.preventDefault(); e.stopPropagation();
+  const id = Number(row.dataset.id);
+  _bulk.ids.has(id) ? _bulk.ids.delete(id) : _bulk.ids.add(id);
+  _bulkPaint();
+}, true);
+
+function _bulkSheet(title, html) {
+  document.getElementById('bulk-title').textContent = title;
+  document.getElementById('bulk-body').innerHTML = html;
+  document.getElementById('modal-bulk').classList.add('open');
+}
+function _bulkDone(msg) {
+  closeModal('bulk');
+  renderHabits(); renderTasks(); renderDailyTasks(); updateXPBar();
+  try { buildCalendar(); } catch(e) {}
+  cloudSave();
+  showToast(msg);
+}
+function bulkAction(k) {
+  if (!_bulk || !_bulk.ids.size) return;
+  const items = _bulkItems(), n = items.length, noun = _bulk.type + (n === 1 ? '' : 's');
+  if (k === 'done') {
+    let c = 0;
+    if (_bulk.type === 'task') items.forEach(t => { if (!t.done) { toggleTask(t.id, null); c++; } });
+    else items.forEach(h => { if (!h.done) { toggleHabit(h.id, null); if (h.done) c++; } });
+    bulkEnd();
+    showToast(c ? `Completed ${c} ${_bulkNoun(c, items)}` : 'Nothing left to complete');
+    return;
+  }
+  if (k === 'due') {
+    _bulkSheet(`Due date · ${n} ${noun}`, `<input class="field-input" id="bulk-due" type="date"><button class="btn btn-p" style="width:100%;margin-top:12px" onclick="bulkApply('due')">Apply</button>`);
+    _dueReset('bulk-due');
+    return;
+  }
+  if (k === 'prio') {
+    _bulkSheet(`Priority · ${n} ${noun}`, `<div class="due-chips">${[['high','High'],['med','Medium'],['low','Low'],['optional','Optional']].map(([v,t]) => `<button type="button" class="due-chip" onclick="bulkApply('prio','${v}')">${t}</button>`).join('')}</div>`);
+    return;
+  }
+  if (k === 'diff') {
+    _bulkSheet(`Difficulty · ${n} ${noun}`, `<div class="due-chips">${['Easy','Medium','Hard'].map(v => `<button type="button" class="due-chip" onclick="bulkApply('diff','${v}')">${v}</button>`).join('')}</div>`);
+    return;
+  }
+  if (k === 'days') {
+    const common = [0,1,2,3,4,5,6].filter(i => items.every(h => (h.days||[]).includes(i)));
+    _bulkSheet(`Scheduled days · ${n} ${noun}`, `<div class="due-chips" id="bulk-days">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,i) => `<button type="button" class="due-chip${common.includes(i)?' on':''}" aria-pressed="${common.includes(i)}" data-i="${i}" onclick="this.classList.toggle('on');this.setAttribute('aria-pressed',this.classList.contains('on'))">${d}</button>`).join('')}</div><button class="btn btn-p" style="width:100%;margin-top:12px" onclick="bulkApply('days')">Apply</button>`);
+    return;
+  }
+  if (k === 'cur') {
+    _bulkSheet(`Currents · ${n} ${noun}`, `<div id="bulk-cur-opts" class="opt-row" style="flex-wrap:wrap"></div>
+      <div style="display:flex;gap:8px;margin-top:12px"><button class="btn btn-p" style="flex:1" onclick="bulkApply('cur','add')">Add to them</button><button class="btn btn-g" style="flex:1" onclick="bulkApply('cur','set')">Replace theirs</button></div>
+      <button class="bb-link" style="margin-top:10px" onclick="bulkApply('cur','clear')">Remove all Currents</button>`);
+    _renderCurrentPicker('bulk-cur-opts', []);
+    return;
+  }
+  if (k === 'del') {
+    _bulkSheet(`Delete ${n} ${noun}?`, `<p style="color:var(--text2);font-size:0.9375rem;margin:0 0 12px">This can't be undone. ${items.slice(0,5).map(x => _escA(x.text || x.name)).join(', ')}${n > 5 ? `, and ${n-5} more` : ''}.</p><button class="modal-delete" style="display:block;width:100%" onclick="bulkApply('del')">Delete ${n} ${noun}</button>`);
+  }
+}
+function _bulkNoun(c, items) { return (_bulk ? _bulk.type : (items[0] && items[0].text !== undefined ? 'task' : 'habit')) + (c === 1 ? '' : 's'); }
+function bulkApply(k, v) {
+  if (!_bulk) return;
+  const items = _bulkItems(), n = items.length, noun = _bulk.type + (n === 1 ? '' : 's');
+  if (k === 'due') {
+    const val = document.getElementById('bulk-due').value;
+    const off = val ? _dueOff(val) : null;
+    items.forEach(t => t.daysUntilDue = off);
+    _bulkDone(`Updated due date on ${n} ${noun}`);
+  } else if (k === 'prio') {
+    items.forEach(t => t.priority = v);
+    _bulkDone(`Set priority on ${n} ${noun}`);
+  } else if (k === 'diff') {
+    items.forEach(h => h.diff = v);
+    _bulkDone(`Set difficulty on ${n} ${noun}`);
+  } else if (k === 'days') {
+    const days = [...document.querySelectorAll('#bulk-days .due-chip.on')].map(b => Number(b.dataset.i));
+    if (!days.length) { showToast('Pick at least one day'); return; }
+    items.forEach(h => h.days = days);
+    _bulkDone(`Updated days on ${n} ${noun}`);
+  } else if (k === 'cur') {
+    const sel = v === 'clear' ? [] : _pickerSel('bulk-cur-opts');
+    if (v !== 'clear' && !sel.length) { showToast('Pick a Current first'); return; }
+    items.forEach(it => _setItemCurrents(it, v === 'add' ? [..._itemCurrents(it), ...sel] : sel));
+    _bulkDone(v === 'clear' ? `Removed Currents from ${n} ${noun}` : `Updated Currents on ${n} ${noun}`);
+  } else if (k === 'del') {
+    const ids = new Set(items.map(x => x.id));
+    if (_bulk.type === 'task') {
+      tasks = tasks.filter(t => !ids.has(t.id));
+      ids.forEach(id => { dailyTaskIds.delete(id); if (typeof pinnedTaskIds !== 'undefined') pinnedTaskIds.delete(id); });
+    } else habits = habits.filter(h => !ids.has(h.id));
+    _bulk.ids.clear();
+    _bulkDone(`Deleted ${n} ${noun}`);
+    bulkEnd();
+  }
 }
 
 // ── DUE PICKER: Today / Tomorrow / Someday / Custom ─────────
@@ -1824,6 +2014,15 @@ function openModal(id, editId) {
   if (id === 'add-focus') prepFocusModal();
   if (id === 'settings') prepSettingsModal();
   document.getElementById('modal-'+id).classList.add('open');
+  const _nameField = { 'add-habit':'habit-name-input', 'add-task':'task-name-input', 'add-goal':'goal-name-input' }[id];
+  if (_nameField && !editId) _focusField(_nameField);
+}
+// Focus right away (keeps the tap's permission to open the phone keyboard), then again once the sheet has slid in
+function _focusField(fid) {
+  const f = document.getElementById(fid);
+  if (!f) return;
+  try { f.focus({ preventScroll:true }); } catch(e) { f.focus(); }
+  setTimeout(() => { if (document.activeElement !== f) f.focus(); const n = f.value.length; try { f.setSelectionRange(n, n); } catch(e) {} }, 220);
 }
 function closeModal(id) {
   document.getElementById('modal-'+id).classList.remove('open');
@@ -4279,6 +4478,11 @@ const _origSaveTask   = typeof saveTask   !== 'undefined' ? saveTask   : null;
 // Simpler: patch each save/toggle/delete to also call cloudSave()
 let _syncPatched = false;
 
+['renderTasks','renderHabits','renderDailyTasks','renderToday'].forEach(fn => {
+  const orig = window[fn];
+  if (typeof orig !== 'function') return;
+  window[fn] = function() { const r = orig.apply(this, arguments); try { _bulkPaint(); } catch(e) {} return r; };
+});
 // Keep Today and You in step with every change
 ['renderHabits','renderTasks','renderDailyTasks','renderCheckinLog','updateXPBar'].forEach(fn => {
   const orig = window[fn];
